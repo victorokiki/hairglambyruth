@@ -1,0 +1,286 @@
+/* The booking animation on the home page. Phone screen sizes are in iPhone points (402 wide). */
+.booking-demo {
+  width: 100%;
+  max-width: 25rem;
+  margin-inline: auto;
+  /* The phone runs off the foot of the stage and fades into the page. */
+  -webkit-mask-image: linear-gradient(#000 93%, transparent);
+  mask-image: linear-gradient(#000 93%, transparent);
+}
+
+.booking-demo .ss-stage {
+  --ss-canvas: transparent;
+  --ss-font: var(--font-inter), sans-serif;
+  overflow: hidden;
+  background: transparent;
+}
+
+.booking-demo .ss-stage * {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.bd-phone {
+  position: absolute;
+  top: 16px;
+  left: 30px;
+}
+
+.booking-demo .ss-stage[data-layout='compact'] .bd-phone {
+  left: 16px;
+}
+
+.bd-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.bd-track {
+  position: absolute;
+  top: 196px;
+  left: 0;
+  display: flex;
+  width: 1206px;
+  transition: transform 0.6s cubic-bezier(0.3, 0.75, 0.1, 1);
+  will-change: transform;
+}
+
+.bd-pane {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  width: 370px;
+  height: 392px;
+  margin-inline: 16px;
+  padding: 18px 20px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgb(58 34 19 / 0.62), rgb(32 18 10 / 0.72));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    0 20px 40px rgb(15 7 2 / 0.4);
+  color: #fbf4ea;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.3;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+}
+
+.bd-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.025em;
+}
+
+.bd-cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  letter-spacing: 0;
+}
+
+.bd-cart b {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #fbf4ea;
+  color: #20120a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.bd-seg {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.bd-seg span,
+.bd-days span,
+.bd-times span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 14px;
+  font-size: 14px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.bd-seg small {
+  font-size: 13.5px;
+  opacity: 0.8;
+}
+
+.bd-seg span[data-on],
+.bd-days span[data-on],
+.bd-times span[data-on] {
+  border-color: #fbf4ea;
+  background: #fbf4ea;
+  color: #20120a;
+  font-weight: 500;
+}
+
+.bd-total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.bd-price {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.bd-note {
+  padding-bottom: 4px;
+  color: #e6d8c8;
+  font-size: 14px;
+}
+
+.bd-note b {
+  color: #fbf4ea;
+  font-weight: 600;
+}
+
+.bd-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border-radius: 25px;
+  background: #fbf4ea;
+  color: #20120a;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.15s ease;
+  will-change: transform;
+}
+
+.bd-btn[data-pressed] {
+  transform: scale(0.97);
+}
+
+.bd-lines {
+  display: grid;
+}
+
+.bd-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.17);
+}
+
+.bd-lines > div:first-child {
+  border-top: 0;
+}
+
+.bd-lines b,
+.bd-sum b {
+  font-weight: 600;
+}
+
+.bd-check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+}
+
+.bd-check em {
+  margin-left: auto;
+  color: #e6d8c8;
+  font-style: normal;
+}
+
+.bd-tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 6px;
+  color: #20120a;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.bd-tick[data-on] {
+  border-color: #fbf4ea;
+  background: #fbf4ea;
+}
+
+.bd-sum {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.17);
+}
+
+.bd-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.bd-days span {
+  height: 54px;
+}
+
+.bd-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.bd-times span {
+  height: 50px;
+}
+
+.bd-sub {
+  flex: none;
+  height: 20px;
+  margin-top: 4px;
+  line-height: 20px;
+  color: #e6d8c8;
+  font-size: 15px;
+}

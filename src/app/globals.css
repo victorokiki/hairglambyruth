@@ -1,0 +1,4059 @@
+@import 'tailwindcss' source('..');
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 60rem;
+  --breakpoint-xl: 64rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), sans-serif;
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-gold: var(--gold);
+  --color-alert: var(--alert);
+  --color-field: var(--field);
+}
+
+/* White is the default. The script in layout.tsx sets data-theme before the page shows. */
+:root {
+  color-scheme: light;
+  --ink: #16120f;
+  --soft: #4a423c;
+  --gold: #85591c;
+  --alert: #b3261e;
+  --field: rgb(255 255 255 / 0.6);
+  --field-solid: #ffffff;
+  --page: #ffffff;
+  --page-glow: radial-gradient(110% 60% at 80% 0, #f7f0e8 0, #ffffff 55%), radial-gradient(90% 50% at 0 100%, #f6f1ec 0, #ffffff 60%);
+  --line: rgb(22 18 15 / 0.13);
+  --line-strong: rgb(22 18 15 / 0.4);
+  --btn: #16120f;
+  --btn-ink: #ffffff;
+  --btn-hover: #4a3726;
+  --track: rgb(22 18 15 / 0.07);
+  --track-shadow: inset 0 1px 2px rgb(22 18 15 / 0.12);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-fill: linear-gradient(145deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.62) 55%, rgb(255 255 255 / 0.72));
+  --glass-dim: linear-gradient(145deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.72));
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 1px rgb(22 18 15 / 0.05), 0 24px 60px rgb(40 28 18 / 0.14);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f8f6f3;
+  --soft: #d4cfc9;
+  --gold: #e7cfa6;
+  --alert: #ffc4b5;
+  --field: rgb(0 0 0 / 0.28);
+  --field-solid: #1d1a18;
+  --page: #0e0d0c;
+  --page-glow: radial-gradient(120% 70% at 75% 0, #2e241c 0, #151311 45%, #0e0d0c 100%);
+  --line: rgb(255 255 255 / 0.17);
+  --line-strong: rgb(255 255 255 / 0.42);
+  --btn: #f8f6f3;
+  --btn-ink: #141210;
+  --btn-hover: #e7cfa6;
+  --track: rgb(0 0 0 / 0.3);
+  --track-shadow: inset 0 1px 2px rgb(0 0 0 / 0.28);
+  --glass-border: rgb(255 255 255 / 0.2);
+  --glass-fill: linear-gradient(145deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.05) 55%, rgb(255 255 255 / 0.09));
+  --glass-dim: linear-gradient(145deg, rgb(42 36 31 / 0.55), rgb(18 16 14 / 0.62));
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 30px 70px rgb(0 0 0 / 0.45);
+}
+
+/* For visitors without JavaScript: follow the device. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ink: #f8f6f3;
+    --soft: #d4cfc9;
+    --gold: #e7cfa6;
+    --alert: #ffc4b5;
+    --field: rgb(0 0 0 / 0.28);
+    --field-solid: #1d1a18;
+    --page: #0e0d0c;
+    --page-glow: radial-gradient(120% 70% at 75% 0, #2e241c 0, #151311 45%, #0e0d0c 100%);
+    --line: rgb(255 255 255 / 0.17);
+    --line-strong: rgb(255 255 255 / 0.42);
+    --btn: #f8f6f3;
+    --btn-ink: #141210;
+    --btn-hover: #e7cfa6;
+    --track: rgb(0 0 0 / 0.3);
+    --track-shadow: inset 0 1px 2px rgb(0 0 0 / 0.28);
+    --glass-border: rgb(255 255 255 / 0.2);
+    --glass-fill: linear-gradient(145deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.05) 55%, rgb(255 255 255 / 0.09));
+    --glass-dim: linear-gradient(145deg, rgb(42 36 31 / 0.55), rgb(18 16 14 / 0.62));
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 30px 70px rgb(0 0 0 / 0.45);
+  }
+}
+
+:root {
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --section: clamp(2.5rem, 6vw, 5rem);
+  --max: 80rem;
+  --header: 4.75rem;
+  --radius: 1.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    scrollbar-color: var(--line-strong) transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    position: relative;
+    min-height: 100svh;
+    color: var(--ink);
+    font-family: var(--font-inter), sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+    font-synthesis: none;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A separate fixed layer, because phones ignore fixed page backgrounds. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--page-glow);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 4.5vw, 3.25rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  th,
+  dt {
+    font-weight: 400;
+  }
+
+  /* Links in a sentence keep an underline, so they read as links without relying on colour, but it's
+     a light one. It firms up under the mouse. */
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* A word that does something on its own line: Remove, Undo, Select all. A little weight and the same
+     light underline as links, so it reads as tappable, and always tall enough to tap. */
+  .text-action {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .text-action-danger {
+    color: var(--alert);
+  }
+
+  /* ---- The offer strip on the home page, in the offer colours, and the four reasons under it. */
+  .offer-card {
+    --offer-pink: #d61f69;
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--offer-pink) 22%, transparent);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--offer-pink) 14%, transparent), transparent 60%),
+      color-mix(in srgb, var(--offer-pink) 5%, var(--field-solid));
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+
+  :root[data-theme='dark'] .offer-card {
+    --offer-pink: #ff5c9a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .offer-card {
+      --offer-pink: #ff5c9a;
+    }
+  }
+
+  .offer-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .offer-card-pill {
+    color: var(--offer-pink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .offer-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .offer-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .offer-code {
+    display: inline-flex;
+    min-height: 2.75rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    border: 1.5px dashed color-mix(in srgb, var(--offer-pink) 55%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--field-solid) 70%, transparent);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .offer-code svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--offer-pink);
+  }
+
+  .offer-code:active {
+    transform: scale(0.97);
+  }
+
+  /* The ticket: a small pink card with a notch cut from each side and a white %. */
+  .offer-ticket {
+    display: grid;
+    width: 3.25rem;
+    height: 2.5rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: linear-gradient(150deg, #ff5c9a, #d61f69 70%);
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 800;
+    transform: rotate(-10deg);
+    box-shadow: 0 8px 16px -8px rgb(214 31 105 / 0.6);
+    -webkit-mask: radial-gradient(circle at 0 50%, transparent 0.3rem, #000 0.33rem) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 0.3rem, #000 0.33rem) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 50%, transparent 0.3rem, #000 0.33rem) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 0.3rem, #000 0.33rem) right / 51% 100% no-repeat;
+  }
+
+  /* Wider screens: everything on one line. */
+  @media (min-width: 48rem) {
+    .offer-card {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.875rem 1.25rem;
+    }
+
+    .offer-code {
+      flex: none;
+    }
+  }
+
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .reasons li {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .reasons .icon-box {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    background: var(--glass-dim);
+    box-shadow: var(--track-shadow);
+  }
+
+  /* ---- Ruth's Today page */
+
+  /* A number at the top that opens the page behind it. */
+  /* On a phone: icon and chevron along the top, then the label and number with the card's full width.
+     From tablet up, they sit side by side. */
+  .dash-stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon chevron'
+      'text text';
+    align-content: start;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem;
+    border-radius: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .dash-stat .icon-box {
+    grid-area: icon;
+  }
+
+  .dash-stat > span:nth-child(2) {
+    grid-area: text;
+  }
+
+  .dash-stat > svg:last-child {
+    grid-area: chevron;
+  }
+
+  @media (min-width: 40rem) {
+    .dash-stat {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: 'icon text chevron';
+      gap: 0.75rem;
+    }
+  }
+
+  .dash-stat b {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dash-stat > svg:last-child {
+    color: var(--soft);
+  }
+
+  .icon-box {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+  }
+
+  .dash-needs summary {
+    list-style: none;
+  }
+
+  .dash-needs summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dash-needs-chevron {
+    display: grid;
+    color: var(--soft);
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dash-needs:not([open]) .dash-needs-chevron {
+    transform: rotate(180deg);
+  }
+
+  .count-pill {
+    display: grid;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One thing that needs Ruth: icon, what it is, the action, and a chevron. The whole row is the link. */
+  .dash-row {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .dash-row > svg:last-child {
+    color: var(--soft);
+  }
+
+  .row-pill {
+    flex: none;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dash-row:hover .row-pill,
+    .dash-stat:hover .icon-box {
+      background: color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+  }
+
+  .time-pill {
+    flex: none;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* A round button with just an icon, such as Call. */
+  .icon-btn {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .icon-btn:active,
+  .dash-stat:active,
+  .dash-row:active {
+    transform: scale(0.97);
+  }
+
+  .dash-stat,
+  .dash-row {
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-btn:active,
+    .dash-stat:active,
+    .dash-row:active {
+      transform: none;
+    }
+  }
+
+  /* A small button for actions inside a card, such as Change times. Still 44px tall to tap. */
+  .btn-sm {
+    min-height: 2.5rem;
+    gap: 0.375rem;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-sm svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .text-action:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Back to the page above, with a chevron, the same on Ruth's pages and the client's. */
+  .back-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: -0.25rem;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .back-link::before {
+    content: '';
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .back-link:hover {
+      color: var(--ink);
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: inset 0 0 0 100px var(--field-solid);
+  }
+
+  /* The parts of the page the browser would otherwise draw itself. */
+  ::selection {
+    background: var(--btn);
+    color: var(--btn-ink);
+    text-shadow: none;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--ink);
+  }
+
+  /* Paragraphs never leave one word alone on the last line. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Prices line up, column to column. */
+  table,
+  dl {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::placeholder {
+    color: var(--soft);
+    opacity: 0.8;
+  }
+
+  /* iPhone Safari gives date and time boxes a minimum width of their own, so they poke out of
+     narrow cards. These make them fill their space like every other field, with the date on the left. */
+  input[type='date'],
+  input[type='time'] {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    /* An empty box would otherwise shrink on iPhone; this matches the height of the other fields. */
+    min-height: 3rem;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type='date']::-webkit-date-and-time-value,
+  input[type='time']::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* The glass: a lit top edge, a darker lower edge and a deep soft shadow give it thickness. */
+  .glass {
+    position: relative;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    background: var(--glass-fill);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+  }
+
+  /* Keeps text readable where the glass sits over a bright part of a photo. */
+  .glass-dim {
+    background: var(--glass-dim);
+  }
+
+  .glass-pad {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 40;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-weight: 500;
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Pushes page content below the header. */
+  .site-main {
+    padding-top: calc(var(--header) + env(safe-area-inset-top));
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--btn);
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s,
+      transform 0.15s ease;
+  }
+
+  /* Mouse only: a phone keeps a tapped button in its hover state, so the colour would stick. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      border-color: var(--btn-hover);
+      background: var(--btn-hover);
+      color: var(--btn-ink);
+    }
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Chips, calendar days, menu rows and tabs answer a press the same way. Instant, so it never feels slow. */
+  .time-chip,
+  .day-chip,
+  .cal-day,
+  .cal-arrow,
+  .admin-tab,
+  .admin-link,
+  .tile {
+    transition-property: background-color, color, transform;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .time-chip:not(:disabled):active,
+  .day-chip:active,
+  .cal-day:not(:disabled):active,
+  .cal-arrow:not(:disabled):active,
+  .admin-tab:active,
+  .admin-link:active,
+  .tile:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .time-chip:active,
+    .day-chip:active,
+    .cal-day:active,
+    .cal-arrow:active,
+    .admin-tab:active,
+    .admin-link:active,
+    .tile:active {
+      transform: none;
+    }
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+  }
+
+  /* Only the icon for the theme you'd switch to is shown. */
+  .theme-sun {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .theme-sun {
+    display: block;
+  }
+
+  :root[data-theme='dark'] .theme-moon {
+    display: none;
+  }
+
+  /* ---- Ruth's admin area. The site's own colours; no public header or footer. */
+  body:has([data-admin]) .site-header,
+  body:has([data-admin]) .site-footer,
+  body:has([data-client]) .site-header,
+  body:has([data-client]) .site-footer {
+    display: none;
+  }
+
+  body:has([data-admin]) .site-main,
+  body:has([data-client]) .site-main {
+    padding-top: 0;
+  }
+
+  .admin-shell {
+    --admin-side: 15rem;
+    min-height: 100dvh;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .admin-main {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) 2rem;
+    font-size: 0.9375rem;
+  }
+
+  .admin-sidebar {
+    display: none;
+  }
+
+  .admin-link {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .admin-link[aria-current='page'] {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .admin-tabbar {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0.375rem 0.25rem calc(0.375rem + env(safe-area-inset-bottom));
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    background: var(--glass-dim);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  .admin-tab {
+    display: grid;
+    min-height: 3rem;
+    justify-items: center;
+    align-content: center;
+    gap: 0.2rem;
+    border-radius: 0.875rem;
+    color: var(--soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* The tab you're on gets a soft block behind it, so it's clear at a glance. */
+  .admin-tab[aria-current='page'] {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    color: var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .admin-link:not([aria-current='page']):hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .admin-shell {
+      display: grid;
+      grid-template-columns: var(--admin-side) minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+
+    .admin-sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      height: 100dvh;
+      flex-direction: column;
+      padding: 1.5rem 1rem;
+      border-right: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    .admin-tabbar {
+      display: none;
+    }
+
+    .admin-main {
+      padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+    }
+  }
+
+  /* ---- The client account: Ruth's admin shell, with four tabs on phones. */
+  /* Five tabs on a phone, like Ruth's admin. */
+  .client-tabbar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* The booking pages keep the tab bar on phones, so leave room for it below the footer and keep the offer dock
+     out of its way. The account pages have no footer and leave their own room.
+     ":root" is there to win over the smaller space the offer dock asks for. */
+  @media (max-width: 59.99rem) {
+    :root body:has([data-client-tabs]):not(:has([data-client])) {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+
+    body:has([data-client-tabs]) .offer-dock {
+      display: none;
+    }
+  }
+
+  .client-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The page's side and top padding, so the phone bar below can reach the screen edges. */
+  .admin-main {
+    --page-x: var(--gutter);
+    --page-top: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* Phones and tablets: the top bar has no colour of its own; it sits on the page and scrolls with it.
+     It starts below the iPhone's clock and battery, so they never sit on the logo or the icons. */
+  @media (max-width: 59.99rem) {
+    .client-top {
+      min-height: 2.75rem;
+      padding-top: env(safe-area-inset-top);
+      background: none;
+    }
+  }
+
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Money on the next appointment: three figures side by side. */
+  .money-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .money-row > div {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.875rem 0.75rem 0.875rem 0;
+  }
+
+  .money-row > div + div {
+    padding-left: 0.75rem;
+    border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .money-row dt {
+    color: var(--soft);
+    font-size: 0.8125rem;
+  }
+
+  .money-row dd {
+    font-size: 1.125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-chip {
+    display: inline-flex;
+    padding: 0.25rem 0.625rem;
+    border: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .tile {
+    display: grid;
+    min-height: 6rem;
+    align-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .data-table th {
+    padding: 0 0.75rem 0.625rem 0;
+    color: var(--soft);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .data-table td {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    vertical-align: middle;
+  }
+
+  /* A message after an action fades out when it closes, by itself or with its close button. */
+  .dismissible {
+    transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dismissible[data-leaving] {
+    opacity: 0;
+  }
+
+  /* The numbers at the top of a page. */
+  .stat {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .stat {
+    min-width: 0;
+  }
+
+  .stat b {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat span {
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  /* Admin type: one page title, one section heading, one size for meta. Hierarchy from size and
+     colour, so headings sit at 500 rather than bold. */
+  .admin-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .admin-h2 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* Admin cards: the same glass, with padding for a tool that's read all day rather than the
+     roomy padding of the public pages. */
+  .admin-main .glass-pad {
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .admin-main .glass-pad {
+      padding: 1.25rem;
+    }
+
+    .admin-link {
+      min-height: 2.25rem;
+      padding-block: 0.375rem;
+    }
+  }
+
+  /* Ruth's month calendar: a dot per booking, a gold ring for today, filled for the chosen day. */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 0.875rem;
+  }
+
+  .cal-head {
+    padding: 0.5rem 0.625rem;
+    color: var(--soft);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cal-day,
+  .cal-pad {
+    min-height: 3.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .cal-grid > :not(:nth-child(7n + 1)) {
+    border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .cal-pad {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+
+  .cal-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.375rem 0.5rem 0.5rem;
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .cal-day.is-closed {
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  .cal-day.is-today {
+    box-shadow: inset 0 0 0 2px var(--gold);
+  }
+
+  .cal-day[aria-current='date'] {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .cal-dots {
+    display: flex;
+    gap: 0.1875rem;
+  }
+
+  .cal-dots i {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  /* The client's date picker: the same grid, as buttons. Days with no times left are greyed out. */
+  .cal-pick .cal-day {
+    min-height: 3rem;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .cal-pick .cal-day:not(:nth-child(7n + 1)) {
+    border-left: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .cal-pick .cal-day:nth-child(7n + 1) {
+    border-left: 0;
+  }
+
+  .cal-pick .cal-day:disabled {
+    color: color-mix(in srgb, var(--soft) 55%, transparent);
+    font-weight: 400;
+    cursor: default;
+  }
+
+  .cal-pick .cal-day[aria-pressed='true'] {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  /* A full day the client can join the waitlist for: struck lightly through, with a small dot. */
+  .cal-pick .cal-day.is-full {
+    position: relative;
+    color: var(--soft);
+    font-weight: 400;
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in srgb, var(--soft) 60%, transparent);
+  }
+
+  .cal-pick .cal-day.is-full::after,
+  .cal-full-key {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--alert);
+  }
+
+  .cal-pick .cal-day.is-full::after {
+    content: '';
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+
+  .cal-full-key {
+    display: inline-block;
+    flex: none;
+  }
+
+  .cal-pick .cal-day.is-full[aria-pressed='true'] {
+    color: var(--btn-ink);
+    text-decoration-color: currentColor;
+  }
+
+  .cal-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .cal-arrow {
+    display: grid;
+    background: none;
+    cursor: pointer;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    border-radius: 0.75rem;
+    color: var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cal-day:not([aria-current='date'], [aria-pressed='true'], :disabled):hover,
+    .cal-arrow:not(:disabled):hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .cal-day,
+    .cal-pad {
+      min-height: 4.5rem;
+    }
+  }
+
+  /* Today, marked with the brand's gold: the one place the admin uses it. */
+  .is-today {
+    border-color: var(--gold);
+  }
+
+  .today-mark {
+    color: var(--gold);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Small status labels: only for what needs attention, like a no-show or a request. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pill-strong {
+    border-color: transparent;
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .pill-alert {
+    border-color: currentColor;
+    color: var(--alert);
+  }
+
+  /* Ruth's sale, floating at the bottom of the screen. The only colourful thing on the site, so it
+     stands out against the black and cream. Text is always dark ink: it passes contrast on all three
+     gradient colours, where white text would fail on the orange and gold. */
+  .offer-dock,
+  .offer-sheet {
+    --offer-gradient: linear-gradient(115deg, #ff2e93 0%, #ff7a1a 55%, #ffc531 100%);
+    --offer-ink: #14080e;
+    --offer-cream: #fff6ec;
+    --offer-lime: #d4ff3a;
+    --offer-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .offer-dock {
+    position: fixed;
+    z-index: 40;
+    inset-inline: var(--gutter);
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding-right: 0.25rem;
+    border-radius: 999px;
+    background: var(--offer-gradient);
+    color: var(--offer-ink);
+    box-shadow:
+      0 0.75rem 2rem rgb(255 46 147 / 0.28),
+      0 0.25rem 0.75rem rgb(20 8 14 / 0.18);
+    transform: translateY(calc(100% + 2rem));
+    opacity: 0;
+    transition:
+      transform 0.28s var(--offer-ease),
+      opacity 0.2s ease-out;
+  }
+
+  .offer-dock[data-shown='true'] {
+    transform: none;
+    opacity: 1;
+  }
+
+  .offer-dock-open {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding-left: 1.125rem;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 999px;
+  }
+
+  .offer-dock-amount {
+    flex: none;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .offer-dock-text {
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .offer-dock-cta {
+    flex: none;
+    margin-left: auto;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: var(--offer-ink);
+    color: var(--offer-cream);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .offer-dock-close {
+    display: grid;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .offer-dock-close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .offer-dock :focus-visible,
+  .offer-sheet :focus-visible {
+    outline: 3px solid var(--offer-lime);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--offer-ink);
+  }
+
+  /* Leaves room so the dock never covers the footer's last links. */
+  :root.has-offer-dock body {
+    padding-bottom: 5rem;
+  }
+
+  .offer-sheet {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--offer-gradient);
+    color: var(--offer-ink);
+    transform: translateY(100%);
+    transition:
+      transform 0.32s var(--offer-ease),
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+
+  .offer-sheet[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .offer-sheet[open] {
+      transform: translateY(100%);
+    }
+  }
+
+  .offer-sheet::backdrop {
+    background: rgb(20 8 14 / 0.45);
+    transition:
+      background-color 0.32s ease,
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+
+  @starting-style {
+    .offer-sheet[open]::backdrop {
+      background: rgb(20 8 14 / 0);
+    }
+  }
+
+  .offer-sheet-body {
+    display: grid;
+    gap: 1rem;
+    padding: 0.75rem var(--gutter) max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+  }
+
+  .offer-sheet-title {
+    margin-top: 0.25rem;
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .offer-sheet-sub {
+    margin-top: -0.25rem;
+    font-weight: 500;
+  }
+
+  .offer-sheet-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+  }
+
+  .offer-code-chip {
+    padding: 0.45rem 0.85rem;
+    border: 2px dashed var(--offer-ink);
+    border-radius: 0.75rem;
+    background: var(--offer-cream);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .offer-applied {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 700;
+  }
+
+  .offer-applied svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--offer-ink);
+    color: var(--offer-lime);
+  }
+
+  .offer-btn {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--offer-ink);
+    border-radius: 999px;
+    background: var(--offer-ink);
+    color: var(--offer-cream);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .offer-btn-outline {
+    background: transparent;
+    color: var(--offer-ink);
+  }
+
+  .offer-sheet-note {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .offer-sheet-close {
+    justify-self: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .offer-dock {
+      transition:
+        transform 0.28s var(--offer-ease),
+        opacity 0.2s ease-out,
+        filter 0.2s ease;
+    }
+
+    .offer-btn:hover {
+      background: #2a1220;
+    }
+
+    .offer-btn-outline:hover {
+      background: rgb(20 8 14 / 0.08);
+    }
+  }
+
+  /* On a computer: a card in the bottom-left corner, and the sheet opens just above it. */
+  @media (min-width: 48rem) {
+    .offer-dock {
+      right: auto;
+      left: max(1.5rem, var(--gutter));
+      width: 22rem;
+    }
+
+    .offer-sheet {
+      width: 24rem;
+      margin: auto auto 6rem max(1.5rem, var(--gutter));
+      border-radius: 1.75rem;
+      transform: translateY(1rem);
+      opacity: 0;
+      transition:
+        transform 0.24s var(--offer-ease),
+        opacity 0.2s ease-out,
+        overlay 0.24s allow-discrete,
+        display 0.24s allow-discrete;
+    }
+
+    .offer-sheet[open] {
+      transform: none;
+      opacity: 1;
+    }
+
+    @starting-style {
+      .offer-sheet[open] {
+        transform: translateY(1rem);
+        opacity: 0;
+      }
+    }
+
+    .offer-sheet-body {
+      padding: 1.75rem;
+    }
+  }
+
+  /* No sliding for anyone who asked their device to reduce motion: it fades instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .offer-dock,
+    .offer-sheet,
+    .offer-sheet[open] {
+      transform: none;
+      transition: opacity 0.2s ease;
+    }
+
+    @starting-style {
+      .offer-sheet[open] {
+        transform: none;
+        opacity: 0;
+      }
+    }
+
+    .offer-dock[data-shown='true']:hover {
+      transform: none;
+    }
+  }
+
+  .lede {
+    color: var(--soft);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.55;
+  }
+
+  /* Photos with a glass panel lapping over them, so the blur has something to show. */
+  .photo {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .lap {
+    display: grid;
+  }
+
+  .lap-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lap-panel {
+    margin: -6.5rem 0.75rem 0;
+    padding: 1.875rem 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .lap {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .lap-photo {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+      aspect-ratio: 1;
+    }
+
+    .lap-panel {
+      grid-column: 6 / span 7;
+      grid-row: 1;
+      z-index: 1;
+      margin: 0;
+      padding: 3rem;
+    }
+  }
+
+  /* Home page hero: the photograph first, with the words on glass across its lower edge. */
+  .hero {
+    position: relative;
+  }
+
+  .hero-photo {
+    height: 74svh;
+    min-height: 31rem;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    -webkit-mask-image: linear-gradient(#000 76%, transparent);
+    mask-image: linear-gradient(#000 76%, transparent);
+  }
+
+  .hero-sheet {
+    margin: -10.5rem 1rem 0;
+    padding: 1.875rem 1.625rem 1.75rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      display: grid;
+      align-items: end;
+      min-height: calc(100svh - var(--header));
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0 0 0 38%;
+      height: auto;
+    }
+
+    .hero-photo img {
+      object-position: 50% 14%;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+      mask-image: linear-gradient(90deg, transparent, #000 26%);
+    }
+
+    .hero-inner {
+      position: relative;
+      padding-block: 3rem 4rem;
+    }
+
+    .hero-sheet {
+      width: min(42.5rem, 58%);
+      margin: 0;
+      padding: 2.75rem;
+    }
+  }
+
+  /* Rows of names and prices. */
+  .rows > li > * {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .rows > li:first-child > * {
+    border-top: 0;
+  }
+
+  .rows b {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .rows small {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  .rows .row-price {
+    font-size: 0.97rem;
+    white-space: nowrap;
+  }
+
+  /* The price finder. */
+  .quote-panel {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+
+  /* A band that keeps flowing around the panel, to show that booking starts here. It is black in white mode and white in dark mode. */
+  .look-ring {
+    position: absolute;
+    inset: -1px;
+    padding: 2.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--look-angle), var(--ink), color-mix(in srgb, var(--ink) 12%, transparent) 40%, color-mix(in srgb, var(--ink) 12%, transparent) 60%, var(--ink));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: look-flow 5s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes look-flow {
+    to {
+      --look-angle: 360deg;
+    }
+  }
+
+  .look-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-bottom: 0.875rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .look-ring {
+      animation: none;
+    }
+  }
+
+  .quote-summary {
+    border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    padding-top: 1.375rem;
+  }
+
+  @media (min-width: 60rem) {
+    .quote-panel {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 3.5rem;
+      padding: 3rem;
+    }
+
+    .quote-head {
+      grid-column: 1 / -1;
+    }
+
+    .quote-summary {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      border-top: 0;
+      padding-top: 1.375rem;
+    }
+  }
+
+  /* The price finder's button. */
+  .btn-book {
+    min-height: 3.5rem;
+    font-size: 1.0625rem;
+    animation: book-pop 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes book-pop {
+    from {
+      transform: scale(0.97);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-book {
+      animation: none;
+    }
+  }
+
+  /* Choices: separate outlined buttons, with the chosen one filled in. */
+  .seg {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+  }
+
+  /* For longer lists, two to a row. */
+  .seg-wrap {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seg-option {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .seg-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .seg-option span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.125rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    border-radius: 0.875rem;
+    font-size: 0.906rem;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .seg-option:hover span {
+      border-color: var(--ink);
+    }
+  }
+
+  .seg-option small {
+    font-size: 0.781rem;
+    opacity: 0.8;
+  }
+
+  .seg-option input:checked + span {
+    border-color: var(--btn);
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-weight: 500;
+  }
+
+  .seg-option input:focus-visible + span {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .seg-option input:disabled + span {
+    opacity: 0.35;
+  }
+
+  .seg-option:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  /* A row of photos that snaps one photo at a time, swiped or moved on by itself. */
+  .looks-strip {
+    --looks-gap: 0.75rem;
+    display: flex;
+    gap: var(--looks-gap);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .looks-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .looks-strip li {
+    position: relative;
+    flex: 0 0 72vw;
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: start;
+  }
+
+  /* No live blur on the captions: it's costly on a phone while the photos move beneath it. */
+  .looks-strip .chip {
+    background: var(--glass-dim);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .chip {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.906rem;
+  }
+
+  @media (min-width: 60rem) {
+    .looks-strip {
+      --looks-gap: 1.125rem;
+    }
+
+    .looks-strip li {
+      flex-basis: 24rem;
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.625rem;
+  }
+
+  .steps li {
+    padding: 1.5rem;
+  }
+
+  .steps i {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--gold);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .steps h3 {
+    margin-bottom: 0.375rem;
+    font-size: 1.25rem;
+  }
+
+  .steps p {
+    color: var(--soft);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.125rem;
+    }
+  }
+
+  /* The booking page: tick boxes, dates and times. */
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .choice input {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    accent-color: var(--ink);
+  }
+
+  /* An on/off switch. Either a checkbox (input.switch, in forms) or the track inside a
+     role="switch" button (.switch-button, for changes saved on tap). On is the button colour. */
+  .switch,
+  .choice input.switch {
+    position: relative;
+    display: inline-block;
+    width: 2.875rem;
+    height: 1.75rem;
+    flex: none;
+    margin: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .switch::after,
+  .choice input.switch::after {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  input.switch:checked,
+  [aria-checked='true'] > .switch {
+    background: var(--btn);
+  }
+
+  input.switch:checked::after,
+  [aria-checked='true'] > .switch::after {
+    background: var(--btn-ink);
+    transform: translateX(1.125rem);
+  }
+
+  input.switch:focus-visible,
+  .switch-button:focus-visible > .switch {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .switch-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .switch-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch,
+    .switch::after,
+    .choice input.switch::after {
+      transition: none;
+    }
+  }
+
+  .day-row {
+    display: flex;
+    gap: 0.5rem;
+    /* Lets the row run to the panel's edges while it scrolls sideways. */
+    margin-inline: calc(clamp(1.5rem, 4vw, 3rem) * -1);
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+    padding-block: 0.25rem;
+    overflow-x: auto;
+    scroll-padding-inline: clamp(1.5rem, 4vw, 3rem);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .day-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A mouse can't swipe, so people with one get a scrollbar to reach later dates. */
+  @media (hover: hover) and (pointer: fine) {
+    .day-row {
+      padding-block-end: 0.625rem;
+      scrollbar-width: thin;
+    }
+  }
+
+  .day-chip,
+  .time-chip {
+    border-radius: 0.875rem;
+    background: var(--track);
+    box-shadow: var(--track-shadow);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .day-chip {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    width: 4rem;
+    padding-block: 0.625rem;
+    line-height: 1.25;
+    scroll-snap-align: start;
+  }
+
+  .day-chip b {
+    font-size: 1.25rem;
+  }
+
+  .day-chip small {
+    font-size: 0.75rem;
+  }
+
+  .time-chip {
+    min-height: 3rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .day-chip[aria-pressed='true'],
+  .time-chip[aria-pressed='true'] {
+    background: var(--btn);
+    box-shadow: none;
+    color: var(--btn-ink);
+  }
+
+  .legal-text h2 {
+    margin-top: 2rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  .legal-text h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-text p,
+  .legal-text ul {
+    margin-top: 0.75rem;
+  }
+
+  .legal-text ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .legal-text li + li {
+    margin-top: 0.5rem;
+  }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 50%;
+    color: var(--ink);
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .social-link svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+  }
+
+  .social-link-large {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .social-link-large svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .social-link:active {
+    transform: scale(0.95);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .social-link:hover {
+      color: var(--gold);
+    }
+  }
+
+  /* Text entering as it scrolls into view, once. Only the words and text move, never prices or buttons. */
+  .reveal-word {
+    display: inline-block;
+    /* Room for tall letters and descenders inside the clip, with no change to the line spacing. */
+    margin-block: -0.08em -0.18em;
+    padding-block: 0.08em 0.18em;
+    overflow: clip;
+    vertical-align: baseline;
+  }
+
+  .reveal-word-inner {
+    display: inline-block;
+    transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  html[data-motion] [data-reveal='words']:not([data-shown]) .reveal-word-inner {
+    transform: translateY(115%);
+  }
+
+  [data-reveal='fade'] {
+    transition:
+      opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  html[data-motion] [data-reveal='fade']:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  /* Text under a heading follows it, instead of arriving at the same moment. */
+  [data-reveal='words'] + [data-reveal='fade'] {
+    transition-delay: 0.2s;
+  }
+
+  .steps [data-reveal='fade']:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .steps [data-reveal='fade']:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
+  /* Headings at the top of a page play on load, without waiting for scripts. */
+  [data-reveal-now='words'] .reveal-word-inner {
+    animation: reveal-rise 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  [data-reveal-now='fade'] {
+    animation: reveal-fade 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.35s both;
+  }
+
+  @keyframes reveal-rise {
+    from {
+      transform: translateY(115%);
+    }
+  }
+
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  /* Reduced motion: words appear with a soft fade and nothing moves. */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion] [data-reveal='words']:not([data-shown]) .reveal-word-inner {
+      transform: none;
+    }
+
+    html[data-motion] [data-reveal='words']:not([data-shown]),
+    html[data-motion] [data-reveal='fade']:not([data-shown]) {
+      opacity: 0;
+      transform: none;
+    }
+
+    [data-reveal='words'] {
+      transition: opacity 0.2s ease;
+    }
+
+    [data-reveal-now='words'] .reveal-word-inner,
+    [data-reveal-now='fade'] {
+      animation: none;
+    }
+  }
+
+  @media print {
+    html[data-motion] [data-reveal='words']:not([data-shown]),
+    html[data-motion] [data-reveal='words']:not([data-shown]) .reveal-word-inner,
+    html[data-motion] [data-reveal='fade']:not([data-shown]) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@property --look-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media print {
+  body:has([data-receipt]) .site-header,
+  body:has([data-receipt]) .site-footer,
+  body:has([data-receipt]) .offer-dock {
+    display: none;
+  }
+  body:has([data-receipt]) {
+    color: #000;
+    background: #fff;
+  }
+  [data-receipt] .glass {
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  [data-receipt] .text-soft {
+    color: #333;
+  }
+}
+
+/* ---- Ruth's appointments calendar: numbers, toolbar, week grid, month, the side panel, and the phone layout. */
+@layer components {
+  /* Status colours, on top of the site's black and cream. Soft tints, with a stronger edge. */
+  .cal-ev,
+  .mo-ev,
+  .cal-legend li,
+  .status-pill {
+    --ev-bg: color-mix(in srgb, var(--gold) 22%, transparent);
+    --ev-line: var(--gold);
+  }
+
+  .cal-ev[data-status='pending'],
+  .mo-ev[data-status='pending'],
+  .cal-legend li[data-status='pending'],
+  .status-pill[data-status='pending'] {
+    --ev-bg: color-mix(in srgb, #7a5bd6 20%, transparent);
+    --ev-line: #7a5bd6;
+  }
+
+  .cal-ev[data-status='completed'],
+  .mo-ev[data-status='completed'],
+  .cal-legend li[data-status='completed'],
+  .status-pill[data-status='completed'] {
+    --ev-bg: color-mix(in srgb, #2f8f47 18%, transparent);
+    --ev-line: #2f8f47;
+  }
+
+  .cal-ev[data-status='no-show'],
+  .mo-ev[data-status='no-show'],
+  .cal-legend li[data-status='no-show'],
+  .status-pill[data-status='no-show'] {
+    --ev-bg: color-mix(in srgb, #e03a3a 20%, transparent);
+    --ev-line: #e03a3a;
+  }
+
+  .cal-ev[data-status='cancelled'],
+  .mo-ev[data-status='cancelled'],
+  .cal-legend li[data-status='cancelled'],
+  .status-pill[data-status='cancelled'] {
+    --ev-bg: transparent;
+    --ev-line: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  .cal-ev[data-status='cancelled']:not([aria-current='true']),
+  .mo-ev[data-status='cancelled']:not([aria-current='true']),
+  .cal-legend li[data-status='cancelled']::before {
+    box-shadow: none;
+    outline: 1px dashed var(--ev-line);
+    outline-offset: -1px;
+    color: var(--soft);
+  }
+
+  .mo-ev[data-status='cancelled'] {
+    text-decoration: line-through;
+  }
+
+  .cal-legend li[data-status='waiting'] {
+    --ev-bg: color-mix(in srgb, #1f8a9c 18%, transparent);
+    --ev-line: transparent;
+  }
+
+  /* ---- Top of the page */
+  .cal-search {
+    display: inline-flex;
+    width: min(16rem, 100%);
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--field-solid);
+    color: var(--soft);
+  }
+
+  .cal-search input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+  }
+
+  .cal-search:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 39.99rem) {
+    .cal-search {
+      width: 100%;
+      order: 3;
+    }
+  }
+
+  .cal-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .cal-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .cal-stats {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  /* On a phone the four numbers share one row: label and number only. */
+  @media (max-width: 47.99rem) {
+    .cal-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    .cal-stats .dash-stat {
+      display: block;
+      padding: 0.5rem 0.625rem;
+      border-radius: 0.875rem;
+    }
+
+    .cal-stats .dash-stat b span {
+      display: none;
+    }
+
+    .cal-stats .dash-stat span span {
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .cal-stats .dash-stat b {
+      font-size: 1.25rem;
+    }
+
+    .cal-toolbar .cal-control:first-child {
+      flex: 1 1 10rem;
+    }
+
+    .cal-toolbar .cal-control {
+      flex: 0 1 auto;
+      padding-inline: 0.75rem;
+    }
+
+  }
+
+  .cal-stats .dash-stat[aria-current='true'] {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .cal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+  }
+
+  .cal-control {
+    display: inline-flex;
+    min-height: 2.5rem;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--field-solid);
+  }
+
+  .cal-control input,
+  .cal-control select {
+    min-width: 0;
+    min-height: 2.5rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+  }
+
+  .cal-control:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* ---- The calendar and its panel */
+  .cal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .cal-layout[data-panel='open'] {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+  }
+
+  .cal-main {
+    min-width: 0;
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border-radius: 1.5rem;
+  }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mo-day[data-closed],
+  .wk-block-row,
+  .cal-legend li[data-status='closed']::before {
+    background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 8%, transparent) 0 0.375rem, transparent 0.375rem 0.75rem);
+  }
+
+  /* One appointment. In the grid it's placed by time; in a phone list it's a full-width card. */
+  .cal-ev {
+    display: grid;
+    align-content: start;
+    gap: 0.0625rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.625rem;
+    background: var(--ev-bg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-line) 40%, transparent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .cal-ev b {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cal-ev span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cal-ev[data-status='completed'] {
+    color: color-mix(in srgb, var(--ink) 75%, transparent);
+  }
+
+  .cal-ev[data-status='cancelled'] b {
+    text-decoration: line-through;
+  }
+
+  .cal-ev[aria-current='true'],
+  .mo-ev[aria-current='true'] {
+    background: var(--btn);
+    box-shadow: none;
+    color: var(--btn-ink);
+  }
+
+  .cal-ev:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cal-ev:not([aria-current='true']):hover,
+    .mo-ev:not([aria-current='true']):hover {
+      background: color-mix(in srgb, var(--ev-line) 22%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cal-ev {
+      transition: none;
+    }
+  }
+
+  .wait-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #1f8a9c 18%, transparent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* ---- Month */
+  .mo {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .mo-head {
+    padding: 0.375rem 0;
+    border-right: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    color: var(--soft);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  .mo-day {
+    display: flex;
+    min-width: 0;
+    min-height: 7rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    border-right: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .mo-day[data-outside] {
+    opacity: 0.45;
+  }
+
+  .mo-num {
+    display: grid;
+    width: 1.875rem;
+    height: 1.875rem;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mo-day[data-chosen] {
+    background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+
+  .mo-num[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .mo-num[aria-current='date'] {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .mo-events {
+    display: grid;
+    gap: 0.1875rem;
+  }
+
+  .mo-ev {
+    overflow: hidden;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background: var(--ev-bg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-line) 40%, transparent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mo-more {
+    color: var(--soft);
+    font-size: 0.75rem;
+  }
+
+  .mo-day .wait-chip {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .mo-dots {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    .mo-day {
+      min-height: 3.5rem;
+      align-items: center;
+      padding: 0.25rem 0.125rem;
+    }
+
+    .mo-events,
+    .mo-day .wait-chip {
+      display: none;
+    }
+
+    .mo-dots {
+      display: flex;
+    }
+  }
+
+  /* On phones, a dot per appointment in its status colour. */
+  .mo-dots {
+    gap: 0.1875rem;
+    min-height: 0.5rem;
+  }
+
+  .mo-dots i {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: var(--gold);
+  }
+
+  .mo-dots i[data-status='pending'] {
+    background: #7a5bd6;
+  }
+
+  .mo-dots i[data-status='completed'] {
+    background: #2f8f47;
+  }
+
+  .mo-dots i[data-status='no-show'] {
+    background: #e03a3a;
+  }
+
+  .mo-dots i[data-status='cancelled'] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 50%, transparent);
+  }
+
+  .cal-daylist {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .cal-daylist {
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    }
+
+    .cal-daylist > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .cal-daylist .cal-ev {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .cal-daylist .cal-ev b {
+    font-size: 0.9375rem;
+  }
+
+  .wk-block-row {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  /* ---- Key */
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    color: var(--soft);
+    font-size: 0.8125rem;
+  }
+
+  .cal-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cal-legend li::before {
+    content: '';
+    width: 1.25rem;
+    height: 0.75rem;
+    border-radius: 0.25rem;
+    background-color: var(--ev-bg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-line) 40%, transparent);
+  }
+
+  .cal-legend li[data-status='selected']::before {
+    background: var(--btn);
+    box-shadow: none;
+  }
+
+  .cal-legend li[data-status='closed']::before {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+
+  /* ---- The chosen appointment */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--ev-bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cal-panel-scrim {
+    display: none;
+  }
+
+  .cal-panel-card {
+    border-radius: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .cal-panel {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+
+  /* Below a computer screen, the panel is a sheet over the calendar. */
+  @media (max-width: 63.99rem) {
+    .cal-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      align-items: end;
+    }
+
+    .cal-panel-scrim {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background: rgb(0 0 0 / 0.4);
+    }
+
+    .cal-panel-card {
+      position: relative;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      border-radius: 1.5rem 1.5rem 0 0;
+      background: var(--field-solid);
+      animation: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(2rem);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cal-panel-card {
+      animation: none;
+    }
+  }
+
+  .panel-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .panel-facts > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.625rem;
+    padding: 0.75rem 0.25rem 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .panel-facts > div > svg {
+    grid-row: span 2;
+    margin-top: 0.125rem;
+    color: var(--soft);
+  }
+
+  .panel-facts dt {
+    color: var(--soft);
+    font-size: 0.8125rem;
+  }
+
+  .panel-facts dd {
+    font-weight: 500;
+  }
+
+  .panel-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .panel-phone > svg {
+    color: var(--soft);
+  }
+
+  .panel-note {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    font-size: 0.9375rem;
+  }
+
+  .panel-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin-top: 1rem;
+  }
+
+  .panel-actions > form,
+  .panel-cancel > form {
+    display: grid;
+  }
+
+  .panel-actions .btn {
+    justify-content: center;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .panel-cancel button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--alert);
+    border-radius: 999px;
+    color: var(--alert);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+/* ---- Ruth's clients: a list beside the chosen client on a computer; one or the other on a phone. */
+@layer components {
+  .cl-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .cl-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .cl-stats .dash-stat[aria-current='true'] {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .cl-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .cl-layout {
+      grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+    }
+
+    .cl-back {
+      display: none;
+    }
+  }
+
+  /* Phones: the list, or the chosen client, never both. */
+  @media (max-width: 63.99rem) {
+    .cl-layout[data-chosen] .cl-list,
+    .cl-layout:not([data-chosen]) .cl-detail {
+      display: none;
+    }
+
+    .cl-stats[data-hide-phone] {
+      display: none;
+    }
+  }
+
+  .cl-list,
+  .cl-detail {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .cl-detail {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+
+  .cl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .cl-chips a {
+    display: inline-flex;
+    min-height: 2.5rem;
+    flex: none;
+    align-items: center;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cl-chips a[aria-current='page'] {
+    border-color: var(--btn);
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .cl-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 0.875rem 0.875rem 1rem;
+    border-radius: 1.125rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .cl-card > svg:last-child {
+    color: var(--soft);
+  }
+
+  .cl-card[aria-current='true'] {
+    box-shadow:
+      inset 0 0 0 2px var(--gold),
+      0 1px 2px rgb(0 0 0 / 0.04);
+  }
+
+  .cl-card:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cl-card {
+      transition: none;
+    }
+  }
+
+  /* Initials in a soft colour, the same for a client every time. */
+  .cl-avatar {
+    --tone: var(--gold);
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+    color: color-mix(in srgb, var(--tone) 75%, var(--ink));
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .cl-avatar[data-tone='0'] {
+    --tone: #d61f69;
+  }
+
+  .cl-avatar[data-tone='1'] {
+    --tone: #7a5bd6;
+  }
+
+  .cl-avatar[data-tone='2'] {
+    --tone: #2f8f47;
+  }
+
+  .cl-avatar[data-tone='3'] {
+    --tone: #2b6cb0;
+  }
+
+  .cl-avatar-lg {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.375rem;
+  }
+
+  .vip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gold) 18%, transparent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .vip-pill svg {
+    color: var(--gold);
+  }
+
+  .cl-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-top: 0.25rem;
+  }
+
+  .cl-pages > a:not(.cal-arrow),
+  .cl-pages > span > a {
+    display: grid;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cl-pages a[aria-current='page'] {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .cl-pages a[aria-disabled='true'] {
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* ---- The chosen client */
+  .cl-head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cl-actions .btn {
+    flex: 1 1 8rem;
+    justify-content: center;
+  }
+
+  .cl-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    scrollbar-width: none;
+  }
+
+  .cl-tabs a {
+    display: grid;
+    min-height: 2.75rem;
+    flex: none;
+    place-items: center;
+    margin-bottom: -1px;
+    padding: 0 1rem;
+    border-bottom: 2px solid transparent;
+    color: var(--soft);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cl-tabs a[aria-current='page'] {
+    border-bottom-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .cl-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.625rem;
+  }
+
+  .cl-figures > div {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+    padding: 0.875rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+
+  .cl-figures > div[data-next] {
+    background: color-mix(in srgb, #7a5bd6 10%, transparent);
+  }
+
+  .cl-figures b {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cl-figures span:last-child {
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  .cl-details {
+    margin-top: 0.5rem;
+  }
+
+  .cl-details > div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 40%) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .cl-details dt {
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  .cl-prefs {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+
+  .cl-visit {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .cl-visit-date {
+    display: grid;
+    min-width: 4.25rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .cl-visit-date span {
+    color: var(--soft);
+    font-size: 0.75rem;
+  }
+
+  /* Phones: four small numbers in one row, and the three actions side by side. */
+  @media (max-width: 47.99rem) {
+    .cl-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    .cl-stats .dash-stat {
+      display: block;
+      padding: 0.5rem 0.625rem;
+      border-radius: 0.875rem;
+    }
+
+
+    .cl-stats .dash-stat b {
+      font-size: 1.25rem;
+    }
+
+    .cl-stats .dash-stat span span {
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      overflow-wrap: normal;
+    }
+
+    .cl-figures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    .cl-figures > div {
+      padding: 0.625rem;
+    }
+
+    .cl-figures .icon-box {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.5rem;
+    }
+
+    .cl-figures b {
+      font-size: 1rem;
+    }
+
+    .cl-figures span:last-child {
+      font-size: 0.75rem;
+    }
+
+    .cl-tabs a {
+      padding: 0 0.625rem;
+    }
+
+    .cl-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    .cl-actions .btn {
+      min-width: 0;
+      padding-inline: 0.5rem;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .cl-avatar-lg {
+      width: 3.5rem;
+      height: 3.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  /* An action's message floats at the top of the screen, over the page, so showing or closing it never
+     moves anything, and Undo is in reach wherever you've scrolled to. Solid, so it reads over anything. */
+  .notice-pin {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 80;
+    width: min(36rem, calc(100vw - 2rem));
+    background: var(--field-solid);
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+    transform: translateX(-50%);
+    animation: notice-in 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -0.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .notice-pin {
+      animation: none;
+    }
+  }
+}
+
+/* ---- Ruth's waitlist: one card per full day, people in the order they joined. */
+@layer components {
+  .wl-auto {
+    padding: 0.25rem 1rem;
+    border-radius: 999px;
+  }
+
+  .wl-auto .switch-button {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .wl-day {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+  }
+
+  .wl-day-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  /* A small calendar leaf: month over the day number. */
+  .wl-date {
+    display: grid;
+    width: 3.25rem;
+    flex: none;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--field-solid);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+    text-align: center;
+  }
+
+  .wl-date span {
+    padding: 0.125rem 0;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .wl-date b {
+    padding: 0.125rem 0 0.25rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .wl-open {
+    display: grid;
+    justify-items: end;
+    gap: 0.25rem;
+  }
+
+  .wl-list {
+    display: grid;
+  }
+
+  .wl-row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'place avatar who state'
+      'place avatar actions actions';
+    align-items: center;
+    gap: 0.25rem 0.875rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  .wl-row + .wl-row {
+    border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .wl-row[data-status='offered'] {
+    background: color-mix(in srgb, var(--gold) 7%, transparent);
+  }
+
+  .wl-row .cl-avatar {
+    grid-area: avatar;
+    align-self: start;
+  }
+
+  .wl-place {
+    display: grid;
+    grid-area: place;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-self: start;
+    margin-top: 0.625rem;
+    place-items: center;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wl-who {
+    grid-area: who;
+    min-width: 0;
+  }
+
+  .wl-state {
+    display: grid;
+    grid-area: state;
+    justify-items: end;
+    justify-self: end;
+    align-self: start;
+    gap: 0.25rem;
+  }
+
+  .wl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: actions;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .wl-part {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #1f8a9c 15%, transparent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .wl-empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    padding-block: 2.5rem;
+    text-align: center;
+  }
+
+  /* Phones: the place and avatar sit beside the name; status and actions go full width under it. */
+  @media (max-width: 47.99rem) {
+    .wl-day-head {
+      padding: 0.875rem 1rem;
+    }
+
+    /* The date and day name get the first line; open times and the calendar button share the second. */
+    .wl-open {
+      justify-items: start;
+      order: 3;
+      flex: 1 1 auto;
+    }
+
+    .wl-day-head > .btn {
+      order: 4;
+    }
+
+    .wl-row {
+      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-areas:
+        'place avatar who'
+        'state state state'
+        'actions actions actions';
+      padding: 0.875rem 1rem;
+    }
+
+    .wl-state {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      justify-self: stretch;
+    }
+
+    .wl-row .cl-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Phones: the small icon sits above each number, as a quick visual cue. */
+  @media (max-width: 47.99rem) {
+    .cal-stats .dash-stat .icon-box,
+    .cl-stats .dash-stat .icon-box {
+      display: grid;
+      width: 1.75rem;
+      height: 1.75rem;
+      margin-bottom: 0.25rem;
+      border-radius: 0.5rem;
+    }
+
+    .cal-stats .dash-stat .icon-box svg,
+    .cl-stats .dash-stat .icon-box svg,
+    .cl-figures .icon-box svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .dash-stat {
+      gap: 0.25rem;
+      padding: 0.75rem;
+    }
+  }
+}
+
+/* ---- Polish: the brand's gold as one quiet accent, buttons with depth, and the gold bead signature.
+   Gold marks what matters (links, focus, numbers, the tab you're on); everything else stays black,
+   cream and glass. */
+:root {
+  /* Gold that sits on the dark button (light theme) and on the cream button (dark theme). */
+  --gold-on-btn: #e2b06a;
+  --gold-soft: color-mix(in srgb, var(--gold) 13%, transparent);
+}
+
+:root[data-theme='dark'] {
+  --gold-on-btn: #85591c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --gold-on-btn: #85591c;
+  }
+}
+
+@layer components {
+  /* Links: the underline is gold, and firms up on hover. */
+  a {
+    text-decoration-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration-color: var(--gold);
+    }
+  }
+
+  /* Keyboard focus: a plain dark ring on buttons and links, never gold. */
+  :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* Typing in a box: its border darkens to show focus (from the field styles); no extra coloured ring. */
+  :is(input:not([type='checkbox']):not([type='radio']), textarea, select):focus-visible {
+    outline: none;
+  }
+
+  /* Buttons: a small tone shift inside the button colour, a lit top edge and a soft shadow, so they
+     read as something to press rather than a flat shape. */
+  .btn {
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--btn) 86%, #fff), var(--btn));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 1px 2px rgb(20 12 6 / 0.14),
+      0 6px 14px -8px rgb(20 12 6 / 0.45);
+    letter-spacing: -0.005em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      background-image: none;
+    }
+  }
+
+  .btn-outline {
+    background-color: var(--field);
+    background-image: none;
+    box-shadow: 0 1px 2px rgb(20 12 6 / 0.06);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+      background-color: var(--field);
+    }
+  }
+
+  .btn:disabled {
+    box-shadow: none;
+  }
+
+  /* Icon boxes and counts pick up the gold, so numbers and sections have a warm anchor. */
+  .icon-box {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .count-pill {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .reasons .icon-box {
+    background: var(--gold-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent);
+  }
+
+  /* The booking steps: the number sits in a gold bead. */
+  .steps i {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    font-size: 1rem;
+    font-style: normal;
+  }
+
+  /* A short list of what something does: a gold bead, a bold line, a quiet line under it. */
+  .feature-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .feature-list li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .feature-list li::before {
+    content: '';
+    position: absolute;
+    top: 0.5em;
+    left: 0.125rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+
+  .feature-list b {
+    display: block;
+    font-weight: 600;
+  }
+
+  .feature-list span {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--soft);
+  }
+
+  /* Glass cards: a touch more edge so they hold their shape on the cream page. */
+  .glass {
+    box-shadow:
+      var(--glass-shadow),
+      0 0 0 1px color-mix(in srgb, var(--ink) 3%, transparent);
+  }
+
+  /* Headings: a little tighter, the way a printed menu card sets them. */
+  h1,
+  h2 {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ---- Icons: Lucide everywhere in the admin, a 1.75px line at every size (see components/icons.tsx
+   for the size per place). Neutral when resting; the brand gold marks only what's selected. */
+@layer components {
+  :where(.icon) {
+    display: block;
+  }
+
+  /* The same menu icon serves the sidebar (18px) and the phone bar, where it sits a little larger. */
+  .admin-tab svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .admin-link:not([aria-current='page']) svg {
+    color: var(--soft);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .admin-link:not([aria-current='page']):hover svg {
+      color: var(--ink);
+    }
+  }
+
+  /* Icon tiles in the admin: small and quiet, a faint neutral square rather than a coloured block. */
+  [data-admin] .icon-box {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    box-shadow: none;
+    color: var(--soft);
+  }
+
+  [data-admin] .icon-box svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-admin] .dash-stat:hover .icon-box {
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      color: var(--ink);
+    }
+  }
+
+  /* Icon and label sit 8px apart in buttons (6px in small ones), centred on the text. */
+  .btn {
+    column-gap: 0.5rem;
+  }
+
+  .btn-sm {
+    column-gap: 0.375rem;
+  }
+}
+
+/* ---- Client Home: a new reply or a usable offer as one compact row, only when there is one. */
+@layer components {
+  .home-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  a.home-strip {
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  a.home-strip:active {
+    transform: scale(0.99);
+  }
+
+  .home-strip .code-chip {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---- Scroll areas that scroll by touch or wheel without showing a track: menus, sheets, wide
+   tables, picker lists. The page itself keeps the browser's own scrollbar. */
+@layer components {
+  .no-scrollbar,
+  .cal-panel-card,
+  .offer-sheet,
+  .offer-sheet-body {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar,
+  .cal-panel-card::-webkit-scrollbar,
+  .offer-sheet::-webkit-scrollbar,
+  .offer-sheet-body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* While a sheet or dialog is open, the page behind it stays still; only the sheet scrolls. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 63.99rem) {
+  html:has(.cal-panel) {
+    overflow: hidden;
+  }
+}
+
+/* ---- Navigation, one active style everywhere: the phone and tablet tab bar (admin and client),
+   the sidebar, and the menus. The page you're on gets a soft background and ink-coloured icon and
+   text; nothing else marks it: no dot, no line, no gold, no growing or shrinking. */
+@layer components {
+  .admin-tab {
+    display: flex;
+    min-height: 3rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0 0.125rem;
+    padding: 0.25rem 0;
+    border-radius: 0.625rem;
+    color: var(--soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .admin-tab svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: inherit;
+  }
+
+  .admin-tab[aria-current='page'] {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .admin-tab::before,
+  .admin-tab::after {
+    content: none;
+  }
+
+  /* Sidebar and menu rows: the same soft background instead of a solid black block. */
+  .admin-link[aria-current='page'] {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .admin-link[aria-current='page'] svg {
+    color: var(--ink);
+  }
+
+  .admin-link {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* No press shrink on navigation: the page change is the feedback. */
+  .admin-tab:active,
+  .admin-link:active {
+    transform: none;
+  }
+
+  /* Hover tint only where there is a real mouse, so a tap on a phone never leaves it stuck on. */
+  @media (hover: hover) and (pointer: fine) {
+    .admin-tab:not([aria-current='page']):hover {
+      background: color-mix(in srgb, var(--ink) 4%, transparent);
+      color: var(--ink);
+    }
+  }
+
+  /* Keyboard users still see exactly where they are. */
+  .admin-tab:focus-visible,
+  .admin-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+}
+
+/* The home page demos are drawn at a fixed size and shrunk to fit; a shrunk element still takes its
+   full width in the layout, which made the page drag sideways on the smallest phones. Clip the
+   leftover width (clip, not hidden, so the frame doesn't become a scroll area). */
+.ss-fit {
+  /* Its width comes from the column it sits in, never from the fixed-size drawing inside. */
+  contain: inline-size;
+  overflow-x: clip;
+}
+
+/* The four reasons under the offer: on the narrowest phones, two by two, so words like
+   "experience" fit their column instead of pushing past the edge of the screen. */
+@media (max-width: 23.99rem) {
+  .reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+}
+
+/* ---- The logo: the cut-out artwork painted in the current text colour (see components/Logo.tsx). /logo.png is the salon folder's own. */
+.brand-logo {
+  display: inline-block;
+  height: 1.75rem;
+  aspect-ratio: 677 / 160;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/logo.png') center / contain no-repeat;
+  mask: url('/logo.png') center / contain no-repeat;
+}
+
+/* On the public site's header it sits a touch larger on wider screens. */
+@media (min-width: 60rem) {
+  .brand-logo-site {
+    height: 2rem;
+  }
+}
+
+/* ---- Home page on phones and tablets: no colour band above the photo. The hero photo runs up behind
+   the status bar and the header, a soft shade at its top keeps the logo and icons readable, and the
+   header's logo and icons turn light while they sit on the photo. Laptops keep the side-by-side hero. */
+@media (max-width: 59.99rem) {
+  .hero-photo {
+    position: relative;
+    height: calc(74svh + var(--header) + env(safe-area-inset-top));
+    margin-top: calc(-1 * (var(--header) + env(safe-area-inset-top)));
+  }
+
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: calc(var(--header) + env(safe-area-inset-top) + 2rem);
+    background: linear-gradient(rgb(12 8 5 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .site-header[data-over='photo'] > div:first-child {
+    color: #fff;
+  }
+}

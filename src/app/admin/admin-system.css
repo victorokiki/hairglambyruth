@@ -1,0 +1,400 @@
+/* Admin colour and control system: semantic colours, one status badge, button variants, links and
+   interaction states. The glass cards stay; this sets what colour means and how controls behave.
+   Outside any layer on purpose, so it wins over older per-component colours.
+
+   Status, the same everywhere (calendar, legend, appointments, clients, waitlist, coupons, messages):
+     confirmed  blue      pending / needs action  amber      completed / paid / running  green
+     no-show    orange    cancelled               red        waiting (waitlist)          purple
+     inactive / off / answered                    gray
+   Every status shows its word, never colour alone. */
+
+[data-admin] {
+  /* Neutrals: charcoal for text and the primary action, grays for the rest. */
+  --ink: #171717;
+  --btn: #171717;
+  --btn-hover: #333333;
+  --c-muted: #5c5752;
+  --c-border: rgb(23 23 23 / 0.12);
+  --c-border-strong: rgb(23 23 23 / 0.2);
+  --c-hover: rgb(23 23 23 / 0.04);
+  --c-press: rgb(23 23 23 / 0.08);
+  --c-surface: #ffffff;
+
+  /* Status tones: soft background, dark text, a mid dot. */
+  --blue-bg: #e7effb;
+  --blue-fg: #1d4b87;
+  --blue-dot: #3672c9;
+  --amber-bg: #fcf0d6;
+  --amber-fg: #81500a;
+  --amber-dot: #d9970d;
+  --green-bg: #e2f2e7;
+  --green-fg: #1d6136;
+  --green-dot: #2e9655;
+  --orange-bg: #fde7d9;
+  --orange-fg: #933b0f;
+  --orange-dot: #e2631f;
+  --red-bg: #fbe4e2;
+  --red-fg: #9d2119;
+  --red-dot: #d6463b;
+  --purple-bg: #eee8fa;
+  --purple-fg: #563b9e;
+  --purple-dot: #8466d8;
+  --gray-bg: #eeece9;
+  --gray-fg: #524c47;
+  --gray-dot: #9b948d;
+
+  --t-fast: 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-theme='dark'] [data-admin] {
+  --ink: #f5efe8;
+  --btn: #f5efe8;
+  --btn-hover: #ffffff;
+  --c-muted: #b7aea5;
+  --c-border: rgb(255 248 240 / 0.12);
+  --c-border-strong: rgb(255 248 240 / 0.22);
+  --c-hover: rgb(255 248 240 / 0.05);
+  --c-press: rgb(255 248 240 / 0.1);
+  --c-surface: #1d1917;
+  --blue-bg: rgb(54 114 201 / 0.22);
+  --blue-fg: #b4cdf3;
+  --amber-bg: rgb(217 151 13 / 0.2);
+  --amber-fg: #f2cf83;
+  --green-bg: rgb(46 150 85 / 0.2);
+  --green-fg: #a5dcb7;
+  --orange-bg: rgb(226 99 31 / 0.2);
+  --orange-fg: #f6bc96;
+  --red-bg: rgb(214 70 59 / 0.2);
+  --red-fg: #f2aea7;
+  --purple-bg: rgb(132 102 216 / 0.22);
+  --purple-fg: #d2c3f6;
+  --gray-bg: rgb(255 248 240 / 0.08);
+  --gray-fg: #c9c0b7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-admin] {
+    --ink: #f5efe8;
+    --btn: #f5efe8;
+    --btn-hover: #ffffff;
+    --c-muted: #b7aea5;
+    --c-border: rgb(255 248 240 / 0.12);
+    --c-border-strong: rgb(255 248 240 / 0.22);
+    --c-hover: rgb(255 248 240 / 0.05);
+    --c-press: rgb(255 248 240 / 0.1);
+    --c-surface: #1d1917;
+    --blue-bg: rgb(54 114 201 / 0.22);
+    --blue-fg: #b4cdf3;
+    --amber-bg: rgb(217 151 13 / 0.2);
+    --amber-fg: #f2cf83;
+    --green-bg: rgb(46 150 85 / 0.2);
+    --green-fg: #a5dcb7;
+    --orange-bg: rgb(226 99 31 / 0.2);
+    --orange-fg: #f6bc96;
+    --red-bg: rgb(214 70 59 / 0.2);
+    --red-fg: #f2aea7;
+    --purple-bg: rgb(132 102 216 / 0.22);
+    --purple-fg: #d2c3f6;
+    --gray-bg: rgb(255 248 240 / 0.08);
+    --gray-fg: #c9c0b7;
+  }
+}
+
+/* ---- Status: each element that shows one picks its tone from data-status. Confirmed is the default. */
+[data-admin] :is(.status-pill, .cal-ev, .mo-ev, .cal-legend li, .mo-dots i) {
+  --st-bg: var(--blue-bg);
+  --st-fg: var(--blue-fg);
+  --st-dot: var(--blue-dot);
+  --ev-bg: var(--st-bg);
+  --ev-line: var(--st-dot);
+}
+
+[data-admin] :is(.status-pill, .cal-ev, .mo-ev, .cal-legend li, .mo-dots i)[data-status='pending'] {
+  --st-bg: var(--amber-bg);
+  --st-fg: var(--amber-fg);
+  --st-dot: var(--amber-dot);
+}
+
+[data-admin] :is(.status-pill, .cal-ev, .mo-ev, .cal-legend li, .mo-dots i)[data-status='completed'] {
+  --st-bg: var(--green-bg);
+  --st-fg: var(--green-fg);
+  --st-dot: var(--green-dot);
+}
+
+[data-admin] :is(.status-pill, .cal-ev, .mo-ev, .cal-legend li, .mo-dots i)[data-status='no-show'] {
+  --st-bg: var(--orange-bg);
+  --st-fg: var(--orange-fg);
+  --st-dot: var(--orange-dot);
+}
+
+[data-admin] :is(.status-pill, .cal-ev, .mo-ev, .cal-legend li, .mo-dots i)[data-status='cancelled'] {
+  --st-bg: var(--red-bg);
+  --st-fg: var(--red-fg);
+  --st-dot: var(--red-dot);
+}
+
+[data-admin] :is(.status-pill, .cal-legend li)[data-status='waiting'] {
+  --st-bg: var(--purple-bg);
+  --st-fg: var(--purple-fg);
+  --st-dot: var(--purple-dot);
+}
+
+[data-admin] .status-pill[data-status='inactive'] {
+  --st-bg: var(--gray-bg);
+  --st-fg: var(--gray-fg);
+  --st-dot: var(--gray-dot);
+}
+
+/* The badge: compact, soft background, dark text, and a dot unless it already has an icon. */
+[data-admin] .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  white-space: nowrap;
+}
+
+[data-admin] .status-pill:not(:has(svg))::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--st-dot);
+}
+
+[data-admin] .status-pill svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Calendar entries: the same soft tone with a hairline in the dot colour. */
+[data-admin] :is(.cal-ev, .mo-ev) {
+  background: var(--st-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-dot) 35%, transparent);
+  color: var(--st-fg);
+}
+
+[data-admin] :is(.cal-ev, .mo-ev)[data-status='cancelled']:not([aria-current='true']) {
+  outline: none;
+  color: var(--st-fg);
+}
+
+[data-admin] .mo-dots i {
+  background: var(--st-dot);
+  box-shadow: none;
+}
+
+[data-admin] .cal-legend li::before {
+  background-color: var(--st-bg);
+  outline: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-dot) 45%, transparent);
+}
+
+[data-admin] .cal-legend li[data-status='selected']::before {
+  background: var(--btn);
+  box-shadow: none;
+}
+
+[data-admin] .cal-legend li[data-status='closed']::before {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-border-strong);
+}
+
+/* The waitlist's mark in the calendar, and the waitlist itself: purple. Parts of the day are neutral. */
+[data-admin] .wait-chip {
+  background: var(--purple-bg);
+  color: var(--purple-fg);
+  font-weight: 500;
+}
+
+[data-admin] .wl-part {
+  background: var(--gray-bg);
+  color: var(--gray-fg);
+  font-weight: 500;
+}
+
+[data-admin] .wl-row[data-status='offered'] {
+  background: none;
+}
+
+[data-admin] .pill {
+  border-color: var(--c-border-strong);
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+/* ---- Buttons. Primary: charcoal. Secondary: white with a gray border. Ghost: text with a soft
+   background on hover. Destructive: red, only for things that delete or remove. Corners of 8. */
+[data-admin] .btn {
+  border-radius: 0.5rem;
+  background-image: none;
+  box-shadow: none;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast);
+}
+
+[data-admin] .btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+[data-admin] .btn-outline {
+  border-color: var(--c-border-strong);
+  background: var(--c-surface);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-admin] .btn:not(.btn-outline):not(:disabled):hover {
+    border-color: var(--btn-hover);
+    background: var(--btn-hover);
+  }
+
+  [data-admin] .btn-outline:not(:disabled):hover {
+    border-color: var(--c-border-strong);
+    background: color-mix(in srgb, var(--c-surface) 92%, var(--ink));
+  }
+}
+
+[data-admin] .btn-danger {
+  border-color: var(--red-dot);
+  background: var(--red-dot);
+  color: #ffffff;
+}
+
+/* Words that do something (Remove, Undo, Who can use it): a ghost button, no underline. */
+[data-admin] .text-action {
+  min-height: 2.25rem;
+  margin-inline: -0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+
+@media (pointer: coarse) {
+  [data-admin] .text-action {
+    min-height: 2.75rem;
+  }
+}
+
+[data-admin] .text-action-danger {
+  color: var(--red-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-admin] .text-action:hover {
+    background: var(--c-hover);
+  }
+
+  [data-admin] .text-action-danger:hover {
+    background: var(--red-bg);
+  }
+}
+
+[data-admin] .text-action:active {
+  background: var(--c-press);
+}
+
+[data-admin] summary.text-action {
+  cursor: pointer;
+}
+
+/* Icon-only buttons: a square with 8px corners, same height as buttons. */
+[data-admin] .icon-btn {
+  border-color: var(--c-border-strong);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+  color: var(--ink);
+  transition:
+    background-color var(--t-fast),
+    transform var(--t-fast);
+}
+
+/* Fields, search boxes, filter chips and page numbers share the 8px corner. */
+[data-admin] .admin-main :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.switch), select, textarea),
+[data-admin] .admin-main div:has(> input[type='tel']),
+[data-admin] .cal-search,
+[data-admin] .cal-control,
+[data-admin] .cl-chips a,
+[data-admin] .cl-pages > span > a {
+  border-radius: 0.5rem;
+}
+
+[data-admin] .admin-main div:has(> input[type='tel']) input {
+  border-radius: 0;
+}
+
+[data-admin] .cl-chips a {
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+}
+
+/* Checkboxes and radios take the charcoal; switches keep their own look. */
+[data-admin] input[type='checkbox']:not(.switch),
+[data-admin] input[type='radio'] {
+  accent-color: var(--btn);
+}
+
+/* ---- Links: no underline on names, rows, menus, buttons or numbers. A link inside running text keeps
+   a light underline so it still reads as a link. */
+[data-admin] a {
+  text-decoration: none;
+}
+
+[data-admin] .admin-main :is(p, dd, .lede) a:not(.btn):not(.text-action):not(.font-medium) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+/* A name that opens something: weight marks it, not an underline. */
+[data-admin] .admin-main :is(p, dd, li, td) > a.font-medium,
+[data-admin] .admin-main td a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-admin] .admin-main :is(p, dd, li, td) > a.font-medium:hover,
+  [data-admin] .admin-main td a:hover {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ---- States */
+[data-admin] :is(.btn, .text-action, .icon-btn, .cl-chips a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+[data-admin] :is(.btn, .text-action, .icon-btn):disabled,
+[data-admin] [aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-admin] .btn:active:not(:disabled) {
+    transform: none;
+  }
+}

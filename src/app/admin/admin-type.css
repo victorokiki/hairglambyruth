@@ -1,0 +1,728 @@
+/* Admin typography and spacing: one set of tokens for every admin page.
+   The glass look stays; only sizes, weights, spacing and corner radii are set here.
+
+   Type    caption 12 · label 13 · body 14 · heading 16 · title 22 (24 on laptops) · metric 22 (24)
+           weights 400 body · 500 labels and buttons · 600 titles, headings and numbers
+   Space   4 · 8 · 12 · 16 · 20 · 24 · 32
+   Shape   cards 16 · inner tiles 12 · controls keep their pill
+   Height  buttons 40 · small buttons 32 (36 on touch) · fields 40
+
+   Outside any layer on purpose: these win over one-off utility sizes on the pages, so every page
+   lands on the same scale without editing each one. */
+
+[data-admin] {
+  --t-caption: 0.75rem;
+  --t-label: 0.8125rem;
+  --t-body: 0.875rem;
+  --t-heading: 1rem;
+  --t-title: 1.375rem;
+  --t-metric: 1.375rem;
+  --lh-tight: 1.25;
+  --lh-body: 1.5;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+
+  --r-card: 1rem;
+  --r-tile: 0.75rem;
+  --h-btn: 2.5rem;
+  --h-btn-sm: 2rem;
+}
+
+@media (pointer: coarse) {
+  [data-admin] {
+    --h-btn-sm: 2.25rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  [data-admin] {
+    --t-title: 1.5rem;
+    --t-metric: 1.5rem;
+  }
+}
+
+/* ---- Page: 16 on phones, 24 on tablets, 32 on laptops and up. */
+[data-admin] .admin-main {
+  padding: var(--s-4) var(--s-4) var(--s-6);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+
+@media (min-width: 48rem) {
+  [data-admin] .admin-main {
+    padding: var(--s-6) var(--s-6) var(--s-8);
+  }
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .admin-main {
+    padding: var(--s-8);
+  }
+}
+
+[data-admin] .client-top {
+  margin-bottom: var(--s-4);
+}
+
+/* ---- Type roles */
+[data-admin] .admin-title {
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+[data-admin] .admin-h2,
+[data-admin] .admin-main h2 {
+  font-size: var(--t-heading);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+[data-admin] .admin-main h3 {
+  font-size: var(--t-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+[data-admin] .lede,
+[data-admin] .admin-main p {
+  line-height: var(--lh-body);
+}
+
+[data-admin] .admin-main .lede {
+  font-size: var(--t-body);
+}
+
+[data-admin] .back-link {
+  min-height: 2.25rem;
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+
+/* One-off sizes on the pages, folded into the scale. */
+[data-admin] .admin-main .text-\[0\.9375rem\],
+[data-admin] .admin-main .text-\[1rem\] {
+  font-size: var(--t-body);
+}
+
+[data-admin] .admin-main .text-\[1\.0625rem\],
+[data-admin] .admin-main .text-\[1\.125rem\] {
+  font-size: var(--t-heading);
+}
+
+[data-admin] .admin-main .text-\[1\.375rem\],
+[data-admin] .admin-main .text-\[1\.5rem\] {
+  font-size: var(--t-metric);
+}
+
+[data-admin] .admin-main .font-bold {
+  font-weight: 600;
+}
+
+/* ---- Cards: corners of 16, inner tiles 12, padding 16 (20 on laptops). */
+[data-admin] .glass {
+  border-radius: var(--r-card);
+}
+
+[data-admin] .admin-main .glass-pad {
+  padding: var(--s-4);
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .admin-main .glass-pad {
+    padding: var(--s-5);
+  }
+}
+
+[data-admin] .cal-toolbar,
+[data-admin] .cal-main,
+[data-admin] .wl-day,
+[data-admin] .cl-card,
+[data-admin] .dash-stat,
+[data-admin] .stat,
+[data-admin] .tile {
+  border-radius: var(--r-card);
+}
+
+[data-admin] .cal-panel-card {
+  border-radius: var(--r-card);
+}
+
+@media (max-width: 47.99rem) {
+  [data-admin] .cal-panel-card {
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+}
+
+/* ---- Buttons: 40 tall, 16 across; small ones 32 (36 on touch), 12 across. Pills stay. */
+[data-admin] .btn {
+  min-height: var(--h-btn);
+  padding: 0 var(--s-4);
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+
+[data-admin] .btn-sm {
+  min-height: var(--h-btn-sm);
+  padding: 0 var(--s-3);
+  font-size: var(--t-label);
+}
+
+[data-admin] .icon-btn {
+  width: var(--h-btn);
+  height: var(--h-btn);
+}
+
+/* ---- Fields: 40 tall. 16px text on touch screens so iPhone doesn't zoom; 14px with a mouse. */
+[data-admin] .admin-main input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not(.switch),
+[data-admin] .admin-main select,
+[data-admin] .admin-main textarea {
+  font-size: 1rem;
+}
+
+[data-admin] .admin-main input[type='date'],
+[data-admin] .admin-main input[type='time'] {
+  min-height: var(--h-btn);
+}
+
+@media (pointer: fine) {
+  [data-admin] .admin-main input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not(.switch),
+  [data-admin] .admin-main select,
+  [data-admin] .admin-main textarea {
+    font-size: var(--t-body);
+  }
+}
+
+[data-admin] .admin-main label {
+  font-size: var(--t-label);
+}
+
+[data-admin] .admin-main .choice,
+[data-admin] .admin-main .switch-button {
+  font-size: var(--t-body);
+}
+
+/* ---- Numbers: one metric size, labels and notes as captions. */
+[data-admin] .stat {
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+}
+
+[data-admin] .stat b,
+[data-admin] .dash-stat b,
+[data-admin] .cl-figures b {
+  font-size: var(--t-metric);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+[data-admin] .stat span {
+  font-size: var(--t-caption);
+}
+
+[data-admin] .dash-stat {
+  gap: var(--s-2);
+  padding: var(--s-3);
+}
+
+@media (min-width: 40rem) {
+  [data-admin] .dash-stat {
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+  }
+}
+
+[data-admin] .dash-stat span span {
+  font-size: var(--t-caption);
+}
+
+[data-admin] .dash-stat span span:first-child {
+  font-size: var(--t-label);
+}
+
+/* Phones: the calendar's and clients' six numbers sit three to a row, so they step down one size. */
+@media (max-width: 47.99rem) {
+  [data-admin] .cal-stats .dash-stat b,
+  [data-admin] .cl-stats .dash-stat b,
+  [data-admin] .cl-figures b {
+    font-size: 1.125rem;
+  }
+
+  [data-admin] .cl-stats .dash-stat span span {
+    font-size: var(--t-caption);
+  }
+}
+
+/* ---- Small labels */
+[data-admin] .pill,
+[data-admin] .status-pill,
+[data-admin] .vip-pill {
+  font-size: var(--t-caption);
+  font-weight: 500;
+}
+
+[data-admin] .count-pill {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--t-caption);
+}
+
+[data-admin] .row-pill,
+[data-admin] .time-pill {
+  font-size: var(--t-label);
+}
+
+[data-admin] .dash-row {
+  min-height: 3rem;
+  font-size: var(--t-body);
+}
+
+[data-admin] .tile {
+  min-height: 4.5rem;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  font-size: var(--t-body);
+}
+
+[data-admin] .data-table th {
+  font-size: var(--t-caption);
+}
+
+[data-admin] .data-table td {
+  padding-block: var(--s-3);
+  font-size: var(--t-body);
+}
+
+/* ---- Section parts that set their own sizes */
+[data-admin] .cl-details dt,
+[data-admin] .panel-note,
+[data-admin] .cal-daylist .cal-ev b,
+[data-admin] .wl-auto .switch-button {
+  font-size: var(--t-body);
+}
+
+[data-admin] .cl-avatar-lg {
+  font-size: 1.125rem;
+}
+
+[data-admin] .wl-date b {
+  font-size: 1.125rem;
+}
+
+[data-admin] .wl-date span {
+  font-size: var(--t-caption);
+}
+
+[data-admin] .money-row dd {
+  font-size: var(--t-heading);
+}
+
+/* ---- Navigation: 14 in the sidebar and menu, 12 under the phone tabs. */
+[data-admin] .admin-link {
+  font-size: var(--t-body);
+}
+
+[data-admin] .admin-sidebar {
+  padding: var(--s-6) var(--s-3);
+}
+
+[data-admin] .admin-sidebar > a:first-child {
+  margin-bottom: var(--s-5);
+  font-size: var(--t-heading);
+  font-weight: 600;
+}
+
+[data-admin] .client-top > a:first-child {
+  font-size: var(--t-heading);
+  font-weight: 600;
+}
+
+[data-admin] .admin-tab {
+  font-size: var(--t-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-admin] .admin-tab[aria-current='page'] {
+  font-weight: 600;
+}
+
+/* Tablets: the five tabs stay together in the middle rather than spreading across the screen. */
+@media (min-width: 40rem) {
+  [data-admin] .admin-tabbar {
+    grid-template-columns: repeat(5, minmax(0, 6.5rem));
+    justify-content: center;
+  }
+}
+
+/* A word after a number ("10 bookings") stays whole, and drops below the number if the tile is narrow. */
+[data-admin] .dash-stat b > span {
+  display: inline-block;
+  font-size: var(--t-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* ---- Alignment. Inside every card, content starts 16px in on phones and tablets, 20px from laptops up. */
+
+/* Number cards: the same inset as other cards. */
+[data-admin] .dash-stat {
+  padding: var(--s-3) var(--s-4);
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .dash-stat {
+    padding: var(--s-4) var(--s-5);
+  }
+}
+
+/* A number and its word ("10 bookings") share a baseline, and the word wraps under the number
+   without an indent. */
+[data-admin] .dash-stat b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.375rem;
+}
+
+[data-admin] .dash-stat b > span {
+  margin: 0;
+}
+
+/* The calendar's six numbers: icon above, label, then number, at every size, so the numbers line up
+   across the row however long the label is. */
+[data-admin] .cal-stats .dash-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'icon'
+    'text';
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+/* A label may wrap on a narrow phone; the number stays on the bottom line, level with its neighbours. */
+[data-admin] .cal-stats .dash-stat > span:last-child {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+[data-admin] .cal-stats .dash-stat b {
+  margin-top: auto;
+}
+
+@media (max-width: 47.99rem) {
+  [data-admin] .cal-stats .dash-stat {
+    gap: var(--s-1);
+    padding: var(--s-2) var(--s-3);
+  }
+}
+
+/* Calendar month: on wider screens the day number sits centred under its weekday. */
+@media (min-width: 48rem) {
+  [data-admin] .mo-day > .mo-num {
+    align-self: center;
+  }
+}
+
+/* Calendar toolbar: date box, filter and button the same 40px tall, centred on one line. */
+[data-admin] .cal-toolbar {
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3);
+}
+
+[data-admin] .cal-control,
+[data-admin] .cal-search,
+[data-admin] .cal-toolbar .btn {
+  min-height: var(--h-btn);
+}
+
+/* The date box shows one calendar icon (ours); the browser's own picker button covers the whole
+   box, invisibly, so a tap anywhere opens it. */
+[data-admin] .cal-control {
+  position: relative;
+}
+
+[data-admin] .cal-control input[type='date']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Sidebar: the brand name sits on the same line as the page title. */
+@media (min-width: 60rem) {
+  [data-admin] .admin-sidebar {
+    padding-top: var(--s-8);
+  }
+
+  [data-admin] .admin-sidebar > a:first-child {
+    display: flex;
+    min-height: calc(var(--t-title) * 1.25);
+    align-items: center;
+    margin-bottom: var(--s-5);
+  }
+}
+
+/* Waitlist rows: the same inset as the card, and the place number centred on the avatar. */
+[data-admin] .wl-row {
+  padding: var(--s-3) var(--s-4);
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .wl-row {
+    padding: var(--s-3) var(--s-5);
+  }
+}
+
+[data-admin] .wl-place {
+  margin-top: calc((2.75rem - 1.75rem) / 2);
+}
+
+[data-admin] .wl-day-head {
+  padding: var(--s-4);
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .wl-day-head {
+    padding: var(--s-4) var(--s-5);
+  }
+}
+
+/* Calendar header: arrows, month, Today on one line; on the narrowest phones Today moves under,
+   on the right, instead of running into the month. */
+[data-admin] .cal-nav {
+  flex-wrap: wrap;
+  row-gap: var(--s-1);
+}
+
+[data-admin] .cal-nav > h2 {
+  flex: 1 0 auto;
+}
+
+[data-admin] .cal-nav > :last-child {
+  margin-left: auto;
+}
+
+[data-admin] .cal-stats .dash-stat {
+  grid-template-rows: auto 1fr;
+}
+
+@media (max-width: 47.99rem) {
+  /* Phones: label and number only, and a long label wraps instead of running out of its card. */
+  [data-admin] .cal-stats .dash-stat b > span {
+    display: none;
+  }
+
+  [data-admin] .cal-stats .dash-stat span span {
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+
+/* Labels break between words, never inside one. */
+[data-admin] .dash-stat span span {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Narrowest phones (under 375px): a little less side padding so "Completed" fits on one line. */
+@media (max-width: 23.4rem) {
+  [data-admin] .cal-stats .dash-stat {
+    padding-inline: var(--s-2);
+  }
+}
+
+/* The phone top bar reaches the screen edges using the page's own padding. */
+[data-admin] .admin-main {
+  --page-x: var(--s-4);
+  --page-top: var(--s-4);
+}
+
+@media (min-width: 48rem) {
+  [data-admin] .admin-main {
+    --page-x: var(--s-6);
+    --page-top: var(--s-6);
+  }
+}
+
+/* Date box and filter: exactly the same height, text centred. iPhone draws the date's text at the
+   top of a tall box, so the box gets its height from even padding around one line instead. */
+[data-admin] .cal-control {
+  height: var(--h-btn);
+  min-height: 0;
+}
+
+[data-admin] .cal-control :is(input, select) {
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
+  line-height: 1.25;
+}
+
+[data-admin] .cal-control input[type='date']::-webkit-date-and-time-value {
+  min-height: 1.25em;
+  margin: 0;
+  line-height: 1.25;
+  text-align: left;
+}
+
+/* The calendar's date box: our own text shows the date; the real input covers the box, invisible,
+   so it still opens the phone's date wheel or the computer's picker, and keyboard focus still shows. */
+[data-admin] .cal-date {
+  position: relative;
+  min-width: 9.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+[data-admin] .cal-date > input[type='date'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+  /* 16px so iPhone doesn't zoom the page when the picker opens. */
+  font-size: 1rem;
+}
+
+[data-admin] .cal-date:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The date text matches the filter beside it: 16px on touch screens, 14px with a mouse. */
+[data-admin] .cal-date > span[aria-hidden] {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+@media (pointer: fine) {
+  [data-admin] .cal-date > span[aria-hidden] {
+    font-size: var(--t-body);
+  }
+}
+
+/* ---- Metric cards, one design on every page (dashboard, calendar, clients, waitlist, payments,
+   coupons, reports): label on top, the number under it, an optional note. No icon tiles, no arrows;
+   the whole card is still the link. 12px padding and corners, 8px between cards, height from content. */
+[data-admin] .admin-main :is(.cal-stats, .cl-stats),
+[data-admin] .admin-main div:has(> .dash-stat),
+[data-admin] .admin-main div:has(> .stat) {
+  gap: var(--s-2);
+}
+
+[data-admin] .admin-main :is(.dash-stat, .stat) {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.125rem;
+  padding: var(--s-3);
+  border-radius: var(--r-tile);
+}
+
+[data-admin] .admin-main .dash-stat > .icon-box,
+[data-admin] .admin-main .dash-stat > svg {
+  display: none;
+}
+
+/* The words and number inside a card: one column, label first whatever the markup order. */
+[data-admin] .admin-main .dash-stat > span:last-of-type {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+[data-admin] .admin-main .dash-stat > span:last-of-type > span {
+  order: 1;
+}
+
+[data-admin] .admin-main .dash-stat > span:last-of-type > b {
+  order: 2;
+}
+
+/* On the dashboard a short note follows the number ("1 appointment"). */
+[data-admin] .admin-main .dash-stat > span:last-of-type > b ~ span {
+  order: 3;
+}
+
+/* On Clients and the waitlist the label is written after the number; it still shows first. */
+[data-admin] .admin-main .cl-stats .dash-stat > span:last-of-type > b ~ span {
+  order: 1;
+}
+
+/* Label: small and quiet. */
+[data-admin] .admin-main .dash-stat > span:last-of-type > span,
+[data-admin] .admin-main .stat > span:first-child {
+  color: var(--c-muted);
+  font-size: var(--t-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+/* Number: the strongest thing in the card, sized to the card, not the page. */
+[data-admin] .admin-main :is(.dash-stat, .stat) b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .admin-main :is(.dash-stat, .stat) b {
+    font-size: 1.375rem;
+  }
+}
+
+/* Notes (the dashboard's "appointment", the reports' "vs last month"): caption size, under the number. */
+[data-admin] .admin-main .dash-stat > span:last-of-type > b ~ span,
+[data-admin] .admin-main .stat > b ~ span,
+[data-admin] .admin-main .dash-stat b > span {
+  color: var(--c-muted);
+  font-size: var(--t-caption);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Number cards without notes (calendar, clients, waitlist): numbers line up even when a label wraps.
+   Cards with notes keep the number right under the label, so a note never moves it. */
+[data-admin] .admin-main .dash-stat > span:last-of-type > b {
+  margin-top: 0;
+}
+
+[data-admin] .admin-main :is(.cal-stats, .cl-stats) .dash-stat > span:last-of-type > b {
+  margin-top: auto;
+}
+
+/* The selected filter card keeps its outline, drawn inside so the card doesn't grow. */
+[data-admin] .admin-main .dash-stat[aria-current='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}

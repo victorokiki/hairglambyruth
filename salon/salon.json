@@ -1,0 +1,237 @@
+{
+  "name": "HairGlambyRuth",
+  "owner": "Ruth",
+  "url": "https://www.hairglambyruth.com",
+  "city": "Kamloops",
+  "region": "British Columbia",
+  "regionCode": "BC",
+  "country": "CA",
+  "timeZone": "America/Vancouver",
+  "phone": "",
+  "email": "",
+  "instagram": "https://www.instagram.com/hairglambyruth_",
+  "tiktok": "https://www.tiktok.com/@hairglambyruth__",
+  "hours": {
+    "text": "Monday to Saturday, 9am to 6pm",
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "depositPercent": 30,
+  "colours": {
+    "light": {},
+    "dark": {}
+  },
+  "text": {
+    "homeHeadline": "Braids, cornrows and locs in Kamloops",
+    "homeIntro": "Over 5 years of hair styling, from a simple touch-up to a complete change.",
+    "aboutIntro": "HairGlambyRuth has over 5 years of experience in hair styling, with a focus on braids, cornrows and natural locs.",
+    "aboutStory": "Every look is tailored to the person wearing it. You choose the style, length and size, and add finishing touches like beads or curls. If you'd rather not travel, Home Service is available as an add-on.",
+    "reasons": [
+      "Easy booking",
+      "Professional care",
+      "5+ years experience",
+      "Quality styles"
+    ]
+  },
+  "search": {
+    "homeTitle": "Braids, Cornrows and Locs in Kamloops",
+    "home": "HairGlambyRuth offers braids, twists, cornrows, curls and natural locs in Kamloops, BC. See prices for every length and size, then book online.",
+    "services": "Prices for braids, twists, cornrows, curls, natural hair and locs at HairGlambyRuth in Kamloops, BC.",
+    "about": "HairGlambyRuth is a Kamloops hair styling business with over 5 years of experience in braids, cornrows and natural locs.",
+    "other": "Braids, twists, cornrows, curls and natural locs in Kamloops, BC. See prices and book online with HairGlambyRuth.",
+    "account": "HairGlambyRuth: braids, cornrows and locs in Kamloops, BC. Book online and manage your appointments."
+  },
+  "reviews": [],
+  "services": {
+    "braids": {
+      "12": {
+        "Large": { "id": 67429772, "price": 110 },
+        "Medium": { "id": 67429568, "price": 130 },
+        "Small": { "id": 67429647, "price": 140 },
+        "XX-small": { "id": 83186340, "price": 200 }
+      },
+      "18": {
+        "Large": { "id": 67429922, "price": 130 },
+        "Medium": { "id": 67429911, "price": 140 },
+        "Small": { "id": 67429819, "price": 150 },
+        "XX-small": { "id": 83186351, "price": 250 }
+      },
+      "30": {
+        "Large": { "id": 67430021, "price": 150 },
+        "Medium": { "id": 67429990, "price": 160 },
+        "Small": { "id": 67429956, "price": 170 },
+        "XX-small": { "id": 83186357, "price": 300 }
+      }
+    },
+    "cornrows": {
+      "12": {
+        "Large": { "id": 67430436, "price": 90 },
+        "Medium": { "id": 67430387, "price": 100 },
+        "Small": { "id": 67430083, "price": 110 }
+      },
+      "18": {
+        "Large": { "id": 67430504, "price": 100 },
+        "Medium": { "id": 67430491, "price": 110 },
+        "Small": { "id": 67430476, "price": 120 }
+      },
+      "30": {
+        "Large": { "id": 67430557, "price": 120 },
+        "Medium": { "id": 67430538, "price": 130 },
+        "Small": { "id": 67430526, "price": 140 }
+      }
+    },
+    "curls": [
+      {
+        "name": "French curls",
+        "prices": {
+          "Large": {
+            "id": 100160213,
+            "price": 130,
+            "note": [
+              "Recommended Extensions (Packs):",
+              "30″ - 6 Packs"
+            ]
+          },
+          "Medium": {
+            "id": 100160042,
+            "price": 140,
+            "note": [
+              "Recommended Extensions (Packs):",
+              "12″ - 3 Packs",
+              "18″ - 4 Packs",
+              "30″ - 6 Packs"
+            ]
+          },
+          "Small": {
+            "id": 100160172,
+            "price": 150,
+            "note": [
+              "Recommended Extensions (Packs):",
+              "12″ - 3 Packs",
+              "18″ - 4 Packs",
+              "30″ - 6 Packs"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Italian curls",
+        "prices": {
+          "Large": {
+            "id": 100160704,
+            "price": 160,
+            "note": [
+              "Recommended Length: Bob (Shoulder Length)",
+              "Recommended Extensions: 3 Packs of Extensions",
+              "** Must Purchase Extensions **"
+            ]
+          },
+          "Medium": {
+            "id": 100160683,
+            "price": 170,
+            "note": [
+              "Recommended Length: Bob (Shoulder Length)",
+              "Recommended Extensions: 3 Packs of Extensions",
+              "** Must Purchase Extensions **"
+            ]
+          },
+          "Small": {
+            "id": 100160099,
+            "price": 180,
+            "label": "12″ Small",
+            "note": [
+              "Recommended Length: Bob (Shoulder Length)",
+              "Recommended Extensions: 3 Packs of Extensions",
+              "** Must Purchase Extensions **"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Curly body wave",
+        "prices": {
+          "Large": {
+            "id": 100160644,
+            "price": 180,
+            "note": [
+              "Recommended Extensions: 6 Packs of Extensions"
+            ]
+          },
+          "Medium": {
+            "id": 100160624,
+            "price": 190,
+            "note": [
+              "Recommended Extensions: 6 Packs of Extensions"
+            ]
+          },
+          "Small": {
+            "id": 100160131,
+            "price": 200,
+            "note": [
+              "Recommended Extensions: 6 Packs of Extensions"
+            ]
+          }
+        }
+      }
+    ],
+    "moreStyles": [
+      { "name": "Crochet styles", "id": 67430941, "price": 110 },
+      { "name": "Passion twists", "id": 67430963, "price": 130 },
+      { "name": "Faux locs", "id": 67430989, "price": 160 }
+    ],
+    "naturalWomen": [
+      { "name": "Cornrows", "id": 67430786, "price": 60 },
+      { "name": "Twists", "id": 67430797, "price": 80 }
+    ],
+    "naturalMen": [
+      { "name": "Cornrows", "id": 67430871, "price": 60 },
+      { "name": "Styled cornrows", "id": 67430884, "price": 70 },
+      { "name": "Twists", "id": 67430892, "price": 70 }
+    ],
+    "locs": [
+      {
+        "name": "Reloc service",
+        "id": 67572149,
+        "price": 100,
+        "note": [
+          "Note * Prices are subject to change *"
+        ]
+      }
+    ],
+    "extras": [
+      { "name": "Blow dry or straightening", "id": 67430709, "price": 30 },
+      { "name": "Braid take-out", "id": 67430718, "price": 60 }
+    ],
+    "addOns": [
+      { "name": "Hair wash", "price": 40, "level": 0 },
+      { "name": "Blow dry or straightening", "level": 0 },
+      { "name": "Braid take-out", "level": 0 },
+      { "name": "Beads", "price": 20, "level": 1 },
+      { "name": "Curls", "price": 20, "level": 2 },
+      { "name": "Extra length", "price": 20, "level": 2 },
+      { "name": "Home Service", "price": 40, "level": 0 },
+      { "name": "Leave-in treatment", "price": 50, "level": 0 },
+      { "name": "Boho braids", "price": 120, "level": 2 },
+      { "name": "Goddess braids", "price": 120, "level": 2 }
+    ],
+    "descriptions": {
+      "curls": "French, Italian and body wave",
+      "more": "Crochet, passion twists and faux locs",
+      "natural": "Cornrows and twists, for women and men",
+      "locs": "Reloc service"
+    }
+  },
+  "products": [
+    { "id": "sample-pack-12", "name": "Extension pack, 12″", "description": "One pack of braiding extensions.", "price": 10, "sample": true },
+    { "id": "sample-pack-18", "name": "Extension pack, 18″", "description": "One pack of braiding extensions.", "price": 12, "sample": true },
+    { "id": "sample-pack-30", "name": "Extension pack, 30″", "description": "One pack of braiding extensions.", "price": 15, "sample": true }
+  ]
+}

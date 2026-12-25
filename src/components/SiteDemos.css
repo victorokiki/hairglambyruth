@@ -1,0 +1,319 @@
+/* Parts shared by the account and waitlist demos. Same warm glass, cream and gold as the booking phone. */
+
+.sd-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  background: #d9a55b;
+  color: #20120a;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.sd-card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.sd-kicker {
+  color: #d9a55b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sd-when {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sd-muted {
+  display: block;
+  color: #d8c8b6;
+  font-size: 13px;
+}
+
+.sd-state {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(120 200 140 / 0.18);
+  color: #c7efd1;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sd-state[data-on] {
+  background: rgb(160 130 240 / 0.22);
+  color: #ddd2ff;
+}
+
+.sd-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sd-ghost {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.15s ease;
+}
+
+.sd-ghost[data-pressed] {
+  transform: scale(0.97);
+}
+
+/* An offer row: a small pink ticket, the one bit of colour, the same as the home page's offer. */
+.sd-offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.06);
+  transition: border-color 0.3s;
+}
+
+.sd-offer[data-on] {
+  border-color: rgb(255 92 154 / 0.6);
+}
+
+.sd-offer b,
+.wd-news b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sd-ticket {
+  display: grid;
+  width: 40px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #ff5c9a, #d61f69 70%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transform: rotate(-8deg);
+}
+
+.sd-use {
+  flex: none;
+  min-width: 64px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fbf4ea;
+  color: #20120a;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.sd-use[data-pressed] {
+  transform: scale(0.96);
+}
+
+/* ---- The waitlist card */
+.waitlist-demo {
+  max-width: 25rem;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.wd-card {
+  position: absolute;
+  inset: 8px 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 26px;
+  background:
+    linear-gradient(160deg, rgb(58 34 19 / 0.92), rgb(28 16 9 / 0.96)),
+    #20120a;
+  box-shadow: 0 24px 48px -20px rgb(15 7 2 / 0.6);
+  color: #fbf4ea;
+  font-size: 14px;
+}
+
+.wd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 20px;
+}
+
+.wd-head b {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wd-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wd-days span {
+  position: relative;
+  display: grid;
+  height: 58px;
+  place-content: center;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.wd-days small {
+  color: #d8c8b6;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wd-days span[data-full] {
+  color: #b9a48e;
+  text-decoration: line-through;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
+
+.wd-days i {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ff5c5c;
+}
+
+.wd-days span[data-on] {
+  border-color: #fbf4ea;
+  background: #fbf4ea;
+  color: #20120a;
+}
+
+.wd-days span[data-on] small {
+  color: #6b5a4a;
+}
+
+.wd-panel {
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.wd-panel[data-open] {
+  opacity: 1;
+  transform: none;
+}
+
+.wd-panel > b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wd-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wd-parts span {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 12px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.wd-parts span[data-on] {
+  border-color: #fbf4ea;
+  background: #fbf4ea;
+  color: #20120a;
+  font-weight: 500;
+}
+
+.wd-join {
+  height: 46px;
+  border-radius: 23px;
+}
+
+/* The email's news, arriving as a banner from the top of the card. */
+.wd-news {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 34px 12px 12px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 20px;
+  background: rgb(44 27 16 / 0.96);
+  box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: translateY(-120%);
+  transition: opacity 0.35s cubic-bezier(0.23, 1, 0.32, 1), transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.wd-news[data-open] {
+  opacity: 1;
+  transform: none;
+}
+
+.wd-bell {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #d9a55b;
+  color: #20120a;
+  transform: none;
+}
+
+.wd-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: #d8c8b6;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-panel,
+  .wd-news {
+    transition: none;
+  }
+}

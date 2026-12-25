@@ -1,0 +1,262 @@
+/* Sheets and dialogs: one design for the appointment panel and every "Are you sure?" in the admin.
+   Phones: a bottom sheet with its own scroll (no track, no grab handle), clear of the home bar.
+   Bigger screens: the appointment sits in a side panel; confirmations are a small centred dialog.
+
+   Inside:  head (title, one quiet line, close) · a compact list · a money table · actions
+   Spacing: 16 between groups, 8 inside them; 1 hairline at most between groups. */
+
+/* ---- The panel and sheet shell */
+[data-admin] .admin-main .cal-panel-card {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+}
+
+@media (min-width: 60rem) {
+  [data-admin] .admin-main .cal-panel-card {
+    padding: var(--s-5);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  [data-admin] .admin-main .cal-panel-card {
+    max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top) - 1rem));
+    padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    overscroll-behavior: contain;
+  }
+}
+
+
+/* ---- Head: name, then style and status on one line, and the close button aligned to the name. */
+[data-admin] .sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+[data-admin] .sheet-head .icon-btn {
+  margin-top: -0.125rem;
+}
+
+[data-admin] .sheet-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+[data-admin] .sheet-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  margin-top: var(--s-1);
+  color: var(--c-muted);
+  font-size: var(--t-body);
+}
+
+/* ---- The list: icon, value, and anything on the right, each row 40px tall. */
+[data-admin] .sheet-list {
+  display: grid;
+  border-top: 1px solid var(--c-border);
+}
+
+[data-admin] .sheet-list > li {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-1);
+  font-size: var(--t-body);
+}
+
+[data-admin] .sheet-list > li > svg {
+  flex: none;
+  color: var(--c-muted);
+}
+
+[data-admin] .sheet-aside {
+  flex: none;
+  color: var(--c-muted);
+  font-size: var(--t-label);
+}
+
+/* ---- Money: labels left, amounts right and lined up, the balance in bold. */
+[data-admin] .sheet-money {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-tile);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  font-size: var(--t-body);
+}
+
+[data-admin] .sheet-money > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+[data-admin] .sheet-money dt {
+  color: var(--c-muted);
+}
+
+[data-admin] .sheet-money dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+[data-admin] .sheet-money-total {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+}
+
+[data-admin] .sheet-money-total dt,
+[data-admin] .sheet-money-total dd {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- Notes */
+[data-admin] .sheet-note {
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--t-body);
+  white-space: pre-wrap;
+}
+
+[data-admin] .sheet-label {
+  color: var(--c-muted);
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+
+/* ---- Actions: the main one full width, secondary ones two to a row, cancelling apart below. */
+[data-admin] .sheet-actions {
+  display: grid;
+  gap: var(--s-2);
+}
+
+[data-admin] .sheet-primary {
+  display: grid;
+  gap: var(--s-1);
+}
+
+[data-admin] .sheet-hint {
+  color: var(--c-muted);
+  font-size: var(--t-caption);
+  text-align: center;
+}
+
+[data-admin] .sheet-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+[data-admin] .sheet-secondary > form {
+  display: grid;
+}
+
+[data-admin] .sheet-secondary .btn {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Only one secondary button: it takes the whole row. */
+[data-admin] .sheet-secondary > :only-child {
+  grid-column: 1 / -1;
+}
+
+[data-admin] .sheet-danger {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border);
+}
+
+/* ---- The confirm dialog */
+[data-admin] .sheet-dialog {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  width: min(24rem, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  background: var(--field-solid);
+  box-shadow: 0 24px 60px rgb(20 12 6 / 0.25);
+  color: var(--ink);
+}
+
+[data-admin] .sheet-dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+[data-admin] .sheet-dialog-body {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+[data-admin] .sheet-dialog-title {
+  font-size: var(--t-heading);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+[data-admin] .sheet-dialog-detail {
+  color: var(--c-muted);
+  font-size: var(--t-body);
+}
+
+[data-admin] .sheet-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+[data-admin] .sheet-dialog[open] {
+  animation: sheet-dialog-in 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes sheet-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+/* Phones: the dialog is a bottom sheet too. */
+@media (max-width: 47.99rem) {
+  [data-admin] .sheet-dialog {
+    width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 1rem);
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+
+  [data-admin] .sheet-dialog-body {
+    padding: var(--s-5) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  }
+
+
+  @keyframes sheet-dialog-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-admin] .sheet-dialog[open] {
+    animation: none;
+  }
+}
